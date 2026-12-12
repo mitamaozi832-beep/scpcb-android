@@ -6,6 +6,7 @@
 #include <SDL3/SDL.h>
 #include <cstdint>
 #include <cstdio>
+#include <cmath>
 #include <cstring>
 #include <cstdlib>
 #include <string>
@@ -146,6 +147,10 @@ inline int MessageBoxW(HWND h, const char* t, const char* c, UINT f) {
 inline void* GetProcAddress(HMODULE m,const char* n){ return nullptr; }
 inline char* itoa(int v,char* buf,int base){ if(base==16) snprintf(buf,32,"%x",(unsigned)v); else if(base==2){ char t[33]; int i=0; unsigned u=(unsigned)v; if(u==0) t[i++]=48; while(u&&i<32){ t[i++]=48+(u&1); u>>=1; } for(int j=0;j<i;j++) buf[j]=t[i-1-j]; buf[i]=0; } else snprintf(buf,32,"%d",v); return buf; }
 #define Int32x32To64(a,b) ((LONGLONG)((long)(a))*((long)(b)))
+inline int _finite(double x){ return std::isfinite(x); }
+inline int _isnan(double x){ return std::isnan(x); }
+inline char* _gcvt(double v,int digits,char* buf){ snprintf(buf,32,"%g",v); return buf; }
+inline char* _ecvt(double v,int digits,int* dec,int* sign){ char t[64]; snprintf(t,sizeof(t),"%e",v); *sign=(v<0); const char* e=strchr(t,'e'); if(e){ *dec=(int)(e-t)-1; } else *dec=(int)strlen(t)-1; return t; }
 inline DWORD GetFullPathNameA(const char* f,DWORD n,char* b,char** p){ if(b&&n>0){ strncpy(b,f,n); b[n-1]=0; } return (DWORD)strlen(f); }
 #define GetFullPathName GetFullPathNameA
 inline int putenv(const char* s){ return 0; }
