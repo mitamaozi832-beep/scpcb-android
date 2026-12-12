@@ -37,6 +37,7 @@ struct MSG {
     WPARAM wParam;
     LPARAM lParam;
 };
+#define WM_QUIT_COMPAT 18
 #define WM_DESTROY 2
 #define WM_CLOSE 16
 #define WM_KEYDOWN 256
@@ -99,7 +100,6 @@ inline BOOL PeekMessageW(MSG* msg, HWND hwnd, UINT a, UINT b, UINT c) {
     }
     return FALSE;
 }
-#define WM_QUIT_COMPAT 18
 
 inline LRESULT DefWindowProcW(HWND h, UINT m, WPARAM w, LPARAM l) { return 0; }
 inline BOOL ShowWindow(HWND h, int c) { return TRUE; }
@@ -112,7 +112,7 @@ inline HICON LoadIconW(HINSTANCE h, const void* n) { return 0; }
 inline DWORD GetTickCount() { return SDL_GetTicks(); }
 inline void Sleep(int ms) { SDL_Delay(ms); }
 inline int MessageBoxW(HWND h, const char* t, const char* c, UINT f) {
-    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, c, t, h);
+    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, c, t, (SDL_Window*)h);
     return 1;
 }
 
