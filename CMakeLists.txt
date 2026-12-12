@@ -18,7 +18,7 @@ file(GLOB ENGINE_SRCS
     ${CMAKE_SOURCE_DIR}/engine/stdutil/*.cpp
 )
 # 排除 Windows 运行时/DLL 版
-list(FILTER ENGINE_SRCS EXCLUDE REGEX "gxruntime_dx/|userlibs|userlib|bblaunch|bbruntime_dll|CompilerGUI|freeimage/|blitz/|unzip")
+list(FILTER ENGINE_SRCS EXCLUDE REGEX "gxruntime_dx/|userlibs|userlib|bblaunch|bbruntime_dll|CompilerGUI|freeimage/|blitz/|unzip|loader_x")
 list(FILTER ENGINE_SRCS EXCLUDE REGEX "userlibs|debugger|bbruntime_dll")
 
 # ---- SDL 后端 ----

@@ -14,6 +14,8 @@ public:
 	virtual MeshModel* load(const std::string& f, const Transform& conv, int hint) = 0;
 
 	//clear
+	static void clear();
+	static void updateMesh(MeshModel* mesh);
 	static void beginMesh();
 
 	//add a vertex
