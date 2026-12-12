@@ -20,7 +20,7 @@ public:
     std::vector<MeshVertex> verts;
     std::vector<unsigned int> tris;
 
-    GLuint vbo = 0, ebo = 0;
+    GLuint vbo = 0, ebo = 0, vao = 0;
     int primType = 0;   // 0=points 1=lines 2=triangles 3=tri-strip ...
 
     gxMesh(gxRuntime* rt);

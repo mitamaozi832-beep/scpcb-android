@@ -10,22 +10,22 @@
 gxGraphics::gxGraphics(gxRuntime* rt, int w, int h, bool d3d)
     : runtime(rt), window(nullptr), glCtx(nullptr), front_canvas(nullptr), back_canvas(nullptr),
       def_font(nullptr), gfx_lost(false) {
-    window = rt->sdlWindow();
+    window = (SDL_Window*)rt->sdlWindow();
     // 由 gxRuntime 创建 GL 上下文
-    glCtx = rt->sdlGLContext();
+    glCtx = (SDL_GLContext)rt->sdlGLContext();
     if (glCtx) {
         SDL_GL_MakeCurrent(window, glCtx);
     }
 }
 
 gxGraphics::~gxGraphics() {
-    if (glCtx) { SDL_GL_MakeCurrent(window, nullptr); SDL_GL_DeleteContext(glCtx); glCtx = nullptr; }
+    if (glCtx) { SDL_GL_MakeCurrent(window, nullptr); SDL_GL_DestroyContext(glCtx); glCtx = nullptr; }
 }
 
 bool gxGraphics::restore() { gfx_lost = false; return true; }
 
 void gxGraphics::vwait() {
-    SDL_GL_SwapInterval(1);
+    SDL_GL_SetSwapInterval(1);
 }
 
 void gxGraphics::flip(bool wait) {

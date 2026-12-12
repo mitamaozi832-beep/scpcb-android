@@ -1,4 +1,4 @@
-// gxmesh_sdl.cpp —— gxMesh 的 SDL/OpenGL ES 实现
+// gxmesh_sdl.cpp —— gxMesh 的 SDL/OpenGL ES 3 实现（VAO）
 #include "gxmesh_sdl.h"
 #include "../engine/gxruntime/gxruntime.h"
 
@@ -8,11 +8,13 @@ gxMesh::~gxMesh() { destroy(); }
 void gxMesh::create() {
     glGenBuffers(1, &vbo);
     glGenBuffers(1, &ebo);
+    glGenVertexArrays(1, &vao);
 }
 
 void gxMesh::destroy() {
     if (vbo) { glDeleteBuffers(1, &vbo); vbo = 0; }
     if (ebo) { glDeleteBuffers(1, &ebo); ebo = 0; }
+    if (vao) { glDeleteVertexArrays(1, &vao); vao = 0; }
 }
 
 void gxMesh::addVertex(const MeshVertex& v) { verts.push_back(v); }
@@ -23,8 +25,16 @@ void gxMesh::addTriangle(unsigned int a, unsigned int b, unsigned int c) {
 void gxMesh::setVerts(const void* data, int count) {
     verts.resize(count);
     if (data && count > 0) memcpy(verts.data(), data, count * sizeof(MeshVertex));
+    glBindVertexArray(vao);
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
     glBufferData(GL_ARRAY_BUFFER, verts.size() * sizeof(MeshVertex), verts.data(), GL_STATIC_DRAW);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(MeshVertex), (void*)offsetof(MeshVertex, x));
+    glEnableVertexAttribArray(1);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(MeshVertex), (void*)offsetof(MeshVertex, nx));
+    glEnableVertexAttribArray(2);
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(MeshVertex), (void*)offsetof(MeshVertex, u));
+    glBindVertexArray(0);
 }
 
 void gxMesh::setTris(const void* data, int count) {
@@ -35,17 +45,9 @@ void gxMesh::setTris(const void* data, int count) {
 }
 
 void gxMesh::render() {
-    if (!vbo || !ebo) return;
-    glBindBuffer(GL_ARRAY_BUFFER, vbo);
+    if (!vao || !ebo) return;
+    glBindVertexArray(vao);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
-    glEnableClientState(GL_VERTEX_ARRAY);
-    glVertexPointer(3, GL_FLOAT, sizeof(MeshVertex), (void*)offsetof(MeshVertex, x));
-    glEnableClientState(GL_NORMAL_ARRAY);
-    glNormalPointer(GL_FLOAT, sizeof(MeshVertex), (void*)offsetof(MeshVertex, nx));
-    glEnableClientState(GL_TEXTURE_COORD_ARRAY);
-    glTexCoordPointer(2, GL_FLOAT, sizeof(MeshVertex), (void*)offsetof(MeshVertex, u));
-    glDrawElements(GL_TRIANGLES, tris.size(), GL_UNSIGNED_INT, nullptr);
-    glDisableClientState(GL_VERTEX_ARRAY);
-    glDisableClientState(GL_NORMAL_ARRAY);
-    glDisableClientState(GL_TEXTURE_COORD_ARRAY);
+    glDrawElements(GL_TRIANGLES, (GLsizei)tris.size(), GL_UNSIGNED_INT, nullptr);
+    glBindVertexArray(0);
 }
