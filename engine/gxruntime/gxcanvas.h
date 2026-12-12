@@ -59,6 +59,9 @@ public:
     void getOrigin(int* x,int* y){ if(x)*x=0; if(y)*y=0; }
     void getViewport(int* x,int* y,int* w,int* h){ if(x)*x=0;if(y)*y=0;if(w)*w=width;if(h)*h=height; }
     int getDepth(){ return 32; }
+    void lock(){}
+    void unlock(){}
+    int getPixelFast(int x,int y){ return 0; }
     void setCubeFace(int f){}
     void setCubeMode(int m){}
 

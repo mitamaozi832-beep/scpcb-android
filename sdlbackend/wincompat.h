@@ -122,6 +122,5 @@ inline void* GetProcAddress(HMODULE m,const char* n){ return nullptr; }
 inline HMODULE LoadLibraryA(const char* n){ return nullptr; }
 
 #endif
-inline HMODULE LoadLibraryA(const char* n){ return nullptr; }
 
 #endif
