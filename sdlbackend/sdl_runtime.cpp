@@ -134,3 +134,9 @@ void gxRuntime::flip(bool vwait) { if (graphics) graphics->flip(vwait); }
 void gxRuntime::moveMouse(int x, int y) {}
 int gxRuntime::desktopWidth() { return 1280; }
 int gxRuntime::desktopHeight() { return 720; }
+
+// 程序入口（bbRuntime 通过运行时 DLL 启动；此处提供入口）
+extern "C" int bbWinMain() {
+    // TODO: 连接 bbruntime_run / .bb 编译产物（后续实现）
+    return 0;
+}
