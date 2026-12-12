@@ -54,7 +54,6 @@ public:
     void freeMesh(gxMesh* m);
     void freeScene(gxScene* s);
     void freeMovie(gxMovie* m);
-    void closeMovie(gxMovie* m);
 
     gxCanvas* getFrontCanvas() const { return front_canvas; }
     gxCanvas* getBackCanvas() const { return back_canvas; }

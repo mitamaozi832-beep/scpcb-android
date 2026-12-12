@@ -73,7 +73,6 @@ public:
 
     unsigned getColor()const{ return 0; }
     void getHandle(int* x,int* y)const{ if(x)*x=0; if(y)*y=0; }
-    void setHandle(int x,int y){}
     bool collide(int x,int y,const gxCanvas* src,int sx,int sy,bool solid)const{ return false; }
     bool rect_collide(int x,int y,int rx,int ry,int rw,int rh,bool solid)const{ return false; }
     void setCubeFace(int f){}
