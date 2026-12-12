@@ -8,6 +8,8 @@ public:
 	virtual std::string getNextFile(){ return ""; }
 };
 
+enum { FILE_TYPE_FILE=1, FILE_TYPE_DIR=2 };
+
 class gxFileSystem {
 public:
 	gxFileSystem(){}

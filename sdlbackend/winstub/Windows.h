@@ -10,7 +10,13 @@ typedef struct { DWORD dwFileAttributes; FILETIME ftCreationTime, ftLastAccessTi
 typedef WIN32_FIND_DATA WIN32_FIND_DATAA;
 #define INVALID_HANDLE_VALUE ((HANDLE)(long)-1)
 #define ZeroMemory(p,n) memset(p,0,n)
-#define sprintf_s sprintf
+#define sprintf_s(dst, dstSize, ...) sprintf(dst, __VA_ARGS__)
 #define _snprintf snprintf
 inline HANDLE FindFirstFileA(const char* f, WIN32_FIND_DATA* d){ return INVALID_HANDLE_VALUE; }
 inline BOOL FindClose(HANDLE h){ return 1; }
+inline BOOL FindNextFileA(HANDLE h, WIN32_FIND_DATA* d){ return 0; }
+#define FindNextFile FindNextFileA
+inline BOOL DeleteFile(const char* f){ return 0; }
+inline BOOL RemoveDirectory(const char* p){ return 0; }
+inline DWORD GetFileAttributesA(const char* f){ return 0; }
+

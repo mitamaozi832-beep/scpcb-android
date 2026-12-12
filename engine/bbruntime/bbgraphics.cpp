@@ -1580,8 +1580,8 @@ void graphics_link(void (*rtSym)(const char* sym, void* pc))
     rtSym("%ImageRectCollide%image%x%y%frame%rect_x%rect_y%rect_width%rect_height", (void*)bbImageRectCollide);
 
     rtSym("Write$string", (void*)bbWrite);
-    rtSym("Print$string=\"\"", bbPrint);
-    rtSym("$Input$prompt=\"\"", bbInput);
+    rtSym("Print$string=\"\"", (void*)bbPrint);
+    rtSym("$Input$prompt=\"\"", (void*)bbInput);
     rtSym("Locate%x%y", (void*)bbLocate);
 
     rtSym("ShowPointer", (void*)bbShowPointer);

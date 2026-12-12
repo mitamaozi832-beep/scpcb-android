@@ -261,5 +261,5 @@ void filesystem_link(void(*rtSym)(const char*, void*)) {
 	rtSym("CreateFile$filename", (void*)bbCreateFile);
 	rtSym("$AbsolutePath$path", (void*)bbAbsolutePath);
 
-	rtSym("Unzip$src$dst$password=\"\"", bbUnzip);
+	rtSym("Unzip$src$dst$password=\"\"", (void*)bbUnzip);
 }

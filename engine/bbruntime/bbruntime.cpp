@@ -235,7 +235,7 @@ void bbruntime_link(void (*rtSym)(const char* sym, void* pc)) {
 
     rtSym("End", (void*)bbEnd);
     rtSym("Stop", (void*)bbStop);
-    rtSym("AppTitle$title$close_prompt=\"\"", bbAppTitle);
+    rtSym("AppTitle$title$close_prompt=\"\"", (void*)bbAppTitle);
     rtSym("RuntimeError$message", (void*)bbRuntimeError);
     rtSym("MemoryAccessViolation", (void*)bbMemoryAccessViolation);
     rtSym("InitErrorMsgs%number%hasMacro=0", (void*)bbInitErrorMsgs);
