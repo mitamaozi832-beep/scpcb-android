@@ -1,7 +1,7 @@
 #include <cstring>
 #include <cstdio>
 #include "../engine/gxruntime/gxdevice.h"
-#include "gxruntime.h"
+#include "../engine/gxruntime/gxruntime.h"
 
 gxDevice::gxDevice() {
 	reset();
