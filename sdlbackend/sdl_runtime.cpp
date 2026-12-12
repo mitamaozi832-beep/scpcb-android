@@ -15,6 +15,7 @@ SDL_Window* g_sdl_window = nullptr;
 bool        g_sdl_quit   = false;
 
 // ============ 图形：使用 SDL/OpenGL ES 版（替代 DirectX） ============
+#include "../engine/gxruntime/gxruntime.h"
 #include "gxgraphics_sdl.h"
 #include "../engine/gxruntime/gxinput.h"
 #include "../engine/gxruntime/gxaudio.h"
