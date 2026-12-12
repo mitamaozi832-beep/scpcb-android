@@ -21,6 +21,10 @@ typedef unsigned int* WPARAM;
 typedef long* LPARAM;
 typedef long LRESULT;
 typedef unsigned long DWORD;
+typedef unsigned short WORD;
+typedef struct { WORD wLeftMotorSpeed, wRightMotorSpeed; } XINPUT_VIBRATION;
+typedef void (*XInputSetStateFunc_t)(int, XINPUT_VIBRATION*);
+static XInputSetStateFunc_t XInputSetStateFunc = nullptr;
 typedef unsigned long SIZE_T;
 
 #define TRUE 1
@@ -124,6 +128,9 @@ inline int MessageBoxW(HWND h, const char* t, const char* c, UINT f) {
 #ifndef memcpy_s
 #define memcpy_s(dst,dstSize,src,n) memcpy(dst,src,n)
 inline void* GetProcAddress(HMODULE m,const char* n){ return nullptr; }
+inline int putenv(const char* s){ return 0; }
+inline void ExitProcess(unsigned int c){ std::exit((int)c); }
+inline int MessageBoxW(HWND h,const void* t,const void* c,UINT f){ return 1; }
 inline HMODULE LoadLibraryA(const char* n){ return nullptr; }
 
 #include <Windows.h>

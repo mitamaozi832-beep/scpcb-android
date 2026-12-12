@@ -333,6 +333,7 @@ inline const char* getCharPtr(std::string str) {
     return p;
 }
 
+#ifdef _WIN32
 inline static unsigned long ExceptionFilter(PEXCEPTION_POINTERS ex, PEXCEPTION_POINTERS& pex) {
     if (
         ex->ExceptionRecord->ExceptionCode == EXCEPTION_INT_DIVIDE_BY_ZERO ||
@@ -352,8 +353,10 @@ inline static unsigned long ExceptionFilter(PEXCEPTION_POINTERS ex, PEXCEPTION_P
     }
     return EXCEPTION_CONTINUE_SEARCH;
 }
+#endif
 
 inline static void program(void (*pc)()) {
+#ifdef _WIN32
     PEXCEPTION_POINTERS ex = NULL;
     __try {
         if (!gx_runtime->idle()) RTEX(0);
@@ -385,6 +388,11 @@ inline static void program(void (*pc)()) {
             break;
         }
     }
+#else
+    if (!gx_runtime->idle()) RTEX(0);
+    pc();
+    gx_runtime->debugInfo(MultiLang::program_ended);
+#endif
 }
 
 const char* bbruntime_run(gxRuntime* rt, void (*pc)(), bool dbg) {
