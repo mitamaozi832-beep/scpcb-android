@@ -46,7 +46,7 @@ public:
 	static gxRuntime* openRuntime(void* hinst,const std::string& cmd_line,Debugger* d);
 	static void closeRuntime(gxRuntime* rt);
 	bool idle(); bool delay(int ms);
-private:
+	public:
 	gxRuntime(){} ~gxRuntime(){}
 };
 #endif
