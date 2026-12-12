@@ -86,6 +86,17 @@ struct WNDCLASS {
 
 // ---- 矩形 ----
 typedef struct RECT { long left, top, right, bottom; } RECT;
+#define INVALID_HANDLE_VALUE ((void*)(long)-1)
+#define DUPLICATE_SAME_ACCESS 1
+#define FILE_BEGIN 0
+#define FILE_CURRENT 1
+#define FILE_END 2
+#define GENERIC_READ 0x80000000
+#define GENERIC_WRITE 0x40000000
+#define FILE_SHARE_READ 1
+#define OPEN_EXISTING 3
+#define FILE_ATTRIBUTE_NORMAL 0x80
+#define FILE_TYPE_DISK 0
 
 // 全局 SDL 窗口（由后端设置）
 extern SDL_Window* g_sdl_window;
