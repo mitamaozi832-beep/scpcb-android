@@ -26,7 +26,7 @@ static int face_verts[][4]={
 
 struct Coll{
 	int obj,surf,tri;
-	Coll( const ObjCollision &t ):obj((int)t.with),surf((int)t.collision.surface),tri(t.collision.index){
+	Coll( const ObjCollision &t ):obj((int)(intptr_t)t.with),surf((int)(intptr_t)t.collision.surface),tri(t.collision.index){
 	}
 };
 
