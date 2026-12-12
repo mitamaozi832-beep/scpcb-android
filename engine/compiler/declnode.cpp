@@ -139,7 +139,7 @@ void FuncDeclNode::translate(Codegen* g) {
     if (g->debug) {
         std::string t = genLabel();
         g->s_data(ident, t);
-        g->code(call("__bbDebugEnter", local(0), iconst((int)sem_env), global(t)));
+        g->code(call("__bbDebugEnter", local(0), iconst((int)(intptr_t)sem_env), global(t)));
     }
 
     //translate statements
