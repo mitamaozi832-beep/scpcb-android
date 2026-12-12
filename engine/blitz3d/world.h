@@ -11,6 +11,7 @@
 
 class World {
 public:
+	bool boxVis(const struct Box& src,const struct Box& dest,int recurs_limit);
 	//collision methods
 	enum {
 		COLLISION_METHOD_SPHERE = 1,
