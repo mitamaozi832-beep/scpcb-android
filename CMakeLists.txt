@@ -4,6 +4,8 @@ set(CMAKE_CXX_STANDARD 17)
 
 option(USE_SDL_MIXER "启用 SDL_mixer 音频" OFF)
 
+find_package(SDL3 REQUIRED)
+
 # ---- 引擎核心（排除 Windows 版 gxruntime，用 sdlbackend 替代）----
 file(GLOB ENGINE_SRCS
     ${CMAKE_SOURCE_DIR}/engine/blitz3d/*.cpp
@@ -22,6 +24,7 @@ file(GLOB SDL_SRCS ${CMAKE_SOURCE_DIR}/sdlbackend/*.cpp)
 
 add_library(blitz3d_sdl STATIC ${ENGINE_SRCS} ${SDL_SRCS})
 target_include_directories(blitz3d_sdl PUBLIC
+    ${SDL3_INCLUDE_DIRS}
     ${CMAKE_SOURCE_DIR}/engine
     ${CMAKE_SOURCE_DIR}/engine/blitz3d
     ${CMAKE_SOURCE_DIR}/engine/bbruntime
@@ -43,4 +46,4 @@ if(USE_SDL_MIXER)
 endif()
 
 add_executable(scpcb_sdl ${CMAKE_SOURCE_DIR}/sdlbackend/main.cpp)
-target_link_libraries(scpcb_sdl PRIVATE blitz3d_sdl ${CMAKE_DL_LIBS})
+target_link_libraries(scpcb_sdl PRIVATE blitz3d_sdl SDL3::SDL3 ${CMAKE_DL_LIBS})
