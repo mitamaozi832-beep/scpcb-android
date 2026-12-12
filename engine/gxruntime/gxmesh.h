@@ -29,6 +29,12 @@ public:
     void create();
     void destroy();
     void render();
+    bool lock(bool all=false){ return true; }
+    void unlock(){}
+    void setVertex(int n,const float coords[3],const float normal[3],const float tex[2][2]){}
+    void setVertex(int n,const void* v){}
+    void setTriangle(int n,int v0,int v1,int v2){}
+    int numTriangles(){ return (int)tris.size()/3; }
     void addVertex(const MeshVertex& v);
     void addTriangle(unsigned int a, unsigned int b, unsigned int c);
     void setVerts(const void* data, int count);   // 从引擎缓冲上传

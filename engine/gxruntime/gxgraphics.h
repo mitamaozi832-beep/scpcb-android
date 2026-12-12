@@ -74,6 +74,8 @@ public:
     };
     // ===== 引擎图形管理接口（空实现） =====
     bool running_on_wine=false;
+    gxMesh* createMesh(int max_verts,int max_tris,int flags=0){ gxMesh* m=new gxMesh(runtime); mesh_set.insert(m); return m; }
+    gxMesh* verifyMesh(gxMesh* m){ return m; }
     gxCanvas* createCanvas(int w,int h,int flags=0){ gxCanvas* c=new gxCanvas(runtime,w,h); canvas_set.insert(c); return c; }
     gxCanvas* loadCanvas(const std::string& f,int flags=0){ return createCanvas(1,1,flags); }
     gxCanvas* verifyCanvas(gxCanvas* c){ return c; }
