@@ -118,6 +118,10 @@ inline int MessageBoxW(HWND h, const char* t, const char* c, UINT f) {
 
 #ifndef memcpy_s
 #define memcpy_s(dst,dstSize,src,n) memcpy(dst,src,n)
+inline void* GetProcAddress(HMODULE m,const char* n){ return nullptr; }
+inline HMODULE LoadLibraryA(const char* n){ return nullptr; }
+
 #endif
+inline HMODULE LoadLibraryA(const char* n){ return nullptr; }
 
 #endif

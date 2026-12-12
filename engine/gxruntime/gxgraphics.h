@@ -4,6 +4,12 @@
 #define GXGRAPHICS_SDL_H
 
 #include <SDL3/SDL.h>
+#include <GLES3/gl3.h>
+#include "gxruntime.h"
+#include "gxcanvas.h"
+#include "gxscene.h"
+#include "gxfont.h"
+#include "gxmesh.h"
 #include <string>
 #include <set>
 
@@ -66,6 +72,20 @@ public:
         GRAPHICS_AUTOSUSPEND = 8,
         GRAPHICS_BORDERLESS = 16
     };
+    // ===== 引擎图形管理接口（空实现） =====
+    bool running_on_wine=false;
+    gxCanvas* createCanvas(int w,int h,int flags=0){ gxCanvas* c=new gxCanvas(runtime,w,h); canvas_set.insert(c); return c; }
+    gxCanvas* loadCanvas(const std::string& f,int flags=0){ return createCanvas(1,1,flags); }
+    gxCanvas* verifyCanvas(gxCanvas* c){ return c; }
+    gxScene* createScene(int flags=0){ gxScene* s=new gxScene(runtime); scene_set.insert(s); return s; }
+    gxFont* loadFont(const std::string& n,int size,bool b,bool i){ gxFont* f=new gxFont(runtime); f->load(n,size,b,i); font_set.insert(f); return f; }
+    gxFont* verifyFont(gxFont* f){ return f; }
+    gxFont* getDefaultFont(){ if(!def_font){ def_font=new gxFont(runtime); def_font->load("sans",16,false,false);} return def_font; }
+    gxCanvas* getFrontCanvas(){ return front_canvas; }
+    gxCanvas* getBackCanvas(){ return back_canvas; }
+    void* openMovie(const std::string& f,int flags=0){ return nullptr; }
+    void closeMovie(void* m){}
+
 };
 
 #endif

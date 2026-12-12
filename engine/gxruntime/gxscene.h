@@ -3,6 +3,8 @@
 #define GXSCENE_SDL_H
 #include <GLES3/gl3.h>
 #include <vector>
+#include "gxmesh.h"
+#include "gxlight.h"
 #include <set>
 #include <string>
 class gxRuntime;
@@ -26,6 +28,51 @@ public:
 		} tex_states[8];
 	};
 
+	// --- 引擎常量 ---
+enum {
+		MAX_TEXTURES = 8
+	};
+	// --- 引擎常量 ---
+enum {
+		FX_FULLBRIGHT = 0x0001,
+		FX_VERTEXCOLOR = 0x0002,
+		FX_FLATSHADED = 0x0004,
+		FX_NOFOG = 0x0008,
+		FX_DOUBLESIDED = 0x0010,
+		FX_VERTEXALPHA = 0x0020,
+		FX_WIREFRAME = 0x0040,
+
+		FX_ALPHATEST = 0x2000,
+		FX_CONDLIGHT = 0x4000,
+		FX_EMISSIVE = 0x8000
+	};
+	// --- 引擎常量 ---
+enum {
+		BLEND_REPLACE = 0,
+		BLEND_ALPHA = 1,
+		BLEND_MULTIPLY = 2,
+		BLEND_ADD = 3,
+		BLEND_DOT3 = 4,
+		BLEND_MULTIPLY2 = 5,
+		BLEND_BUMPENVMAP = 6,
+	};
+	// --- 引擎常量 ---
+enum {
+		ZMODE_NORMAL = 0,
+		ZMODE_DISABLE = 1,
+		ZMODE_CMPONLY = 2
+	};
+	// --- 引擎常量 ---
+enum {
+		FOG_NONE = 0,
+		FOG_LINEAR = 1,
+		FOG_EXP = 2,
+		FOG_EXP2 = 3,
+	};
+	// --- 引擎常量 ---
+enum {
+		TEX_COORDS2 = 0x0001
+	};
 	gxRuntime* runtime = nullptr;
 	float clearColor[4] = {0.05f, 0.05f, 0.05f, 1.0f};
 	bool fogEnabled = false;
@@ -79,7 +126,7 @@ public:
 	int getTrianglesDrawn()const{ return tris_drawn; }
 
 	void setClearColor(float r,float g,float b){ clearColor[0]=r;clearColor[1]=g;clearColor[2]=b; }
-	void setFog(bool on,float r,float g,float b,float n,float f){ fogEnabled=on; setFogColor({r,g,b}); setFogRange(n,f); }
+	void setFog(bool on,float r,float g,float b,float n,float f){ fogEnabled=on; float _c[3]={r,g,b}; setFogColor(_c); setFogRange(n,f); }
 	void begin(){ glEnable(GL_DEPTH_TEST); glEnable(GL_CULL_FACE); glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT); }
 	void renderMesh(gxMesh* m){ if(m) m->render(); }
 };
