@@ -65,9 +65,7 @@ void bbClearException() {
 }
 
 BBStr* bbGetUserLanguage() {
-    wchar_t buf[6]; // should enough
-    GetUserDefaultLocaleName(buf, 6);
-    return new BBStr(std::wstring_convert<std::codecvt_utf8<wchar_t>>().to_bytes(buf));
+    return new BBStr("en");
 }
 
 BBStr* bbGetLocaleInfo() {
@@ -132,10 +130,15 @@ void bbFreeTimer(gxTimer* t) {
     delete t;
 }
 
-std::string utf16_to_utf8(std::u16string&& utf16_string) {
-    std::wstring_convert<std::codecvt_utf8_utf16<int16_t>, int16_t> convert;
-    auto p = reinterpret_cast<const int16_t*>(utf16_string.data());
-    return convert.to_bytes(p, p + utf16_string.size());
+std::string utf16_to_utf8(std::u16string&& u) {
+    std::string out;
+    for (size_t i = 0; i < u.size(); ++i) {
+        unsigned cp = (unsigned)(unsigned short)u[i];
+        if (cp < 0x80) out += (char)cp;
+        else if (cp < 0x800) { out += (char)(0xC0|(cp>>6)); out += (char)(0x80|(cp&0x3F)); }
+        else { out += (char)(0xE0|(cp>>12)); out += (char)(0x80|((cp>>6)&0x3F)); out += (char)(0x80|(cp&0x3F)); }
+    }
+    return out;
 }
 
 BBStr* bbGetClipboardContents() {

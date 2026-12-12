@@ -127,6 +127,29 @@ inline void* GetProcAddress(HMODULE m,const char* n){ return nullptr; }
 inline HMODULE LoadLibraryA(const char* n){ return nullptr; }
 
 #include <Windows.h>
+#include <cstdlib>
+typedef void* HMENU; typedef void* HGLOBAL;
+#define SC_CLOSE 0xF060
+#define MF_BYCOMMAND 0
+#define CF_UNICODETEXT 13
+#define GMEM_MOVEABLE 2
+#define MB_APPLMODAL 0
+#define MB_ICONINFORMATION 0x40
+#define LOCALE_SABBREVLANGNAME 0x6
+inline HMENU GetSystemMenu(HWND h,bool b){ return nullptr; }
+inline bool RemoveMenu(HMENU m,unsigned int id,unsigned int f){ return true; }
+inline int GetUserDefaultLocaleName(wchar_t* b,int n){ if(n>0) b[0]=0; return 1; }
+inline unsigned long GetSystemDefaultLCID(){ return 0; }
+inline int GetLocaleInfoA(unsigned long l,int t,char* b,int n){ if(n>0) b[0]=0; return 1; }
+inline bool OpenClipboard(HWND h){ return false; }
+inline bool CloseClipboard(){ return false; }
+inline bool EmptyClipboard(){ return false; }
+inline void* GetClipboardData(unsigned int f){ return nullptr; }
+inline bool IsClipboardFormatAvailable(unsigned int f){ return false; }
+inline void* SetClipboardData(unsigned int f,void* d){ return nullptr; }
+inline void* GlobalLock(HGLOBAL h){ return h; }
+inline bool GlobalUnlock(HGLOBAL h){ return true; }
+inline HGLOBAL GlobalAlloc(unsigned int f,unsigned int n){ return malloc(n); }
 
 #endif
 
