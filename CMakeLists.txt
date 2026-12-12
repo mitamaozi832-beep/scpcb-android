@@ -42,7 +42,6 @@ target_include_directories(blitz3d_sdl PUBLIC
 target_include_directories(blitz3d_sdl BEFORE PUBLIC ${CMAKE_SOURCE_DIR}/sdlbackend)
 
 target_compile_options(blitz3d_sdl PRIVATE -D_cdecl= -D__cdecl= -Wno-incompatible-function-pointer-types -Wno-int-conversion -Wno-error=incompatible-function-pointer-types -fms-extensions -fms-compatibility)
-target_compile_definitions(blitz3d_sdl PRIVATE -Dmemcpy_s(d,s,n)=memcpy(d,s,n))
 
 if(USE_SDL_MIXER)
     target_compile_definitions(blitz3d_sdl PRIVATE USE_SDL_MIXER=1)
