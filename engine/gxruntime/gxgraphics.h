@@ -10,6 +10,7 @@
 #include "gxscene.h"
 #include "gxfont.h"
 #include "gxmesh.h"
+#include "gxmovie.h"
 #include <string>
 #include <set>
 
@@ -78,13 +79,13 @@ public:
     gxCanvas* loadCanvas(const std::string& f,int flags=0){ return createCanvas(1,1,flags); }
     gxCanvas* verifyCanvas(gxCanvas* c){ return c; }
     gxScene* createScene(int flags=0){ gxScene* s=new gxScene(runtime); scene_set.insert(s); return s; }
-    gxFont* loadFont(const std::string& n,int size,bool b,bool i){ gxFont* f=new gxFont(runtime); f->load(n,size,b,i); font_set.insert(f); return f; }
+    gxFont* loadFont(const std::string& n,int size,bool b,bool i,bool u=false){ gxFont* f=new gxFont(runtime); f->load(n,size,b,i); font_set.insert(f); return f; }
     gxFont* verifyFont(gxFont* f){ return f; }
     gxFont* getDefaultFont(){ if(!def_font){ def_font=new gxFont(runtime); def_font->load("sans",16,false,false);} return def_font; }
     gxCanvas* getFrontCanvas(){ return front_canvas; }
     gxCanvas* getBackCanvas(){ return back_canvas; }
-    void* openMovie(const std::string& f,int flags=0){ return nullptr; }
-    void closeMovie(void* m){}
+    gxMovie* openMovie(const std::string& f,int flags=0){ gxMovie* m=new gxMovie(this); m->filename=f; movie_set.insert(m); return m; }
+    void closeMovie(gxMovie* m){ movie_set.erase(m); delete m; }
 
 };
 
