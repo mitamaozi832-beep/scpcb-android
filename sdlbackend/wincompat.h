@@ -23,6 +23,7 @@ typedef unsigned int UINT;
 typedef unsigned int* WPARAM;
 typedef long* LPARAM;
 typedef long LRESULT;
+typedef unsigned char byte;
 typedef unsigned long DWORD;
 typedef unsigned short WORD;
 typedef struct { WORD wLeftMotorSpeed, wRightMotorSpeed; } XINPUT_VIBRATION;
