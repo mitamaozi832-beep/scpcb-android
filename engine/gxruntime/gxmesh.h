@@ -29,7 +29,7 @@ public:
     void create();
     void destroy();
     void render();
-    bool dirty=false;
+    bool dirty(){ return false; }
     bool lock(bool all=false){ return true; }
     void unlock(){}
     void setVertex(int n,const float coords[3],const float normal[3],const float tex[2][2]){}
