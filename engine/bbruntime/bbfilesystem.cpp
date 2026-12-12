@@ -202,6 +202,7 @@ void bbDeleteFile(BBStr* f) {
 	delete f;
 }
 
+#ifdef _WIN32
 void bbUnzip(BBStr* src, BBStr* dst, BBStr* password) {
 	HZIP hz = OpenZip(src->c_str(), password->c_str());
 	SetUnzipBaseDir(hz, dst->c_str());
@@ -217,6 +218,9 @@ void bbUnzip(BBStr* src, BBStr* dst, BBStr* password) {
 	delete src; delete dst; delete password;
 }
 
+#else
+void bbUnzip(BBStr* src, BBStr* dst, BBStr* password) { delete src; delete dst; delete password; }
+#endif
 BBStr* bbAbsolutePath(BBStr* path) {
 	std::string file = path->c_str();
 	delete path;
@@ -263,3 +267,4 @@ void filesystem_link(void(*rtSym)(const char*, void*)) {
 
 	rtSym("Unzip$src$dst$password=\"\"", (void*)bbUnzip);
 }
+
