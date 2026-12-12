@@ -91,7 +91,7 @@ void userlibs_destroy() {
 }
 
 void userlibs_link(void(*rtSym)(const char*, void*)) {
-	rtSym("_bbLoadLibs", _bbLoadLibs);
-	rtSym("_bbStrToCStr", _bbStrToCStr);
-	rtSym("_bbCStrToStr", _bbCStrToStr);
+	rtSym("_bbLoadLibs", (void*)_bbLoadLibs);
+	rtSym("_bbStrToCStr", (void*)_bbStrToCStr);
+	rtSym("_bbCStrToStr", (void*)_bbCStrToStr);
 }

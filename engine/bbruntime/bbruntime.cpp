@@ -233,37 +233,37 @@ void blitz3d_link(void (*rtSym)(const char* sym, void* pc));
 
 void bbruntime_link(void (*rtSym)(const char* sym, void* pc)) {
 
-    rtSym("End", bbEnd);
-    rtSym("Stop", bbStop);
+    rtSym("End", (void*)bbEnd);
+    rtSym("Stop", (void*)bbStop);
     rtSym("AppTitle$title$close_prompt=\"\"", bbAppTitle);
-    rtSym("RuntimeError$message", bbRuntimeError);
-    rtSym("MemoryAccessViolation", bbMemoryAccessViolation);
-    rtSym("InitErrorMsgs%number%hasMacro=0", bbInitErrorMsgs);
-    rtSym("SetErrorMsg%pos$message", bbSetErrorMsg);
-    rtSym("$GetException", bbGetException);
-    rtSym("ClearException", bbClearException);
-    rtSym("ExecFile$command", bbExecFile);
-    rtSym("Delay%millisecs", bbDelay);
-    rtSym("%MilliSecs", bbMilliSecs);
-    rtSym("$CommandLine", bbCommandLine);
-    rtSym("$SystemProperty$property", bbSystemProperty);
-    rtSym("$GetEnv$env_var", bbGetEnv);
-    rtSym("SetEnv$env_var$value", bbSetEnv);
-    rtSym("DisableClose", bbDisableClose);
-    rtSym("$GetUserLanguage", bbGetUserLanguage);
-    rtSym("$GetLocaleInfo", bbGetLocaleInfo);
+    rtSym("RuntimeError$message", (void*)bbRuntimeError);
+    rtSym("MemoryAccessViolation", (void*)bbMemoryAccessViolation);
+    rtSym("InitErrorMsgs%number%hasMacro=0", (void*)bbInitErrorMsgs);
+    rtSym("SetErrorMsg%pos$message", (void*)bbSetErrorMsg);
+    rtSym("$GetException", (void*)bbGetException);
+    rtSym("ClearException", (void*)bbClearException);
+    rtSym("ExecFile$command", (void*)bbExecFile);
+    rtSym("Delay%millisecs", (void*)bbDelay);
+    rtSym("%MilliSecs", (void*)bbMilliSecs);
+    rtSym("$CommandLine", (void*)bbCommandLine);
+    rtSym("$SystemProperty$property", (void*)bbSystemProperty);
+    rtSym("$GetEnv$env_var", (void*)bbGetEnv);
+    rtSym("SetEnv$env_var$value", (void*)bbSetEnv);
+    rtSym("DisableClose", (void*)bbDisableClose);
+    rtSym("$GetUserLanguage", (void*)bbGetUserLanguage);
+    rtSym("$GetLocaleInfo", (void*)bbGetLocaleInfo);
 
-    rtSym("%CreateTimer%hertz", bbCreateTimer);
-    rtSym("%WaitTimer%timer", bbWaitTimer);
-    rtSym("FreeTimer%timer", bbFreeTimer);
-    rtSym("$GetClipboardContents", bbGetClipboardContents);
-    rtSym("SetClipboardContents$contents", bbSetClipboardContents);
-    rtSym("MessageBox$title$text", bbMessageBox);
-    rtSym("DebugLog$text", bbDebugLog);
+    rtSym("%CreateTimer%hertz", (void*)bbCreateTimer);
+    rtSym("%WaitTimer%timer", (void*)bbWaitTimer);
+    rtSym("FreeTimer%timer", (void*)bbFreeTimer);
+    rtSym("$GetClipboardContents", (void*)bbGetClipboardContents);
+    rtSym("SetClipboardContents$contents", (void*)bbSetClipboardContents);
+    rtSym("MessageBox$title$text", (void*)bbMessageBox);
+    rtSym("DebugLog$text", (void*)bbDebugLog);
 
-    rtSym("_bbDebugStmt", _bbDebugStmt);
-    rtSym("_bbDebugEnter", _bbDebugEnter);
-    rtSym("_bbDebugLeave", _bbDebugLeave);
+    rtSym("_bbDebugStmt", (void*)_bbDebugStmt);
+    rtSym("_bbDebugEnter", (void*)_bbDebugEnter);
+    rtSym("_bbDebugLeave", (void*)_bbDebugLeave);
 
     basic_link(rtSym);
     math_link(rtSym);
