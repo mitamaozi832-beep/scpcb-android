@@ -13,6 +13,7 @@ public:
 	void setPitch(float p){ pitch=p; }
 	void setLoop(bool l){}
 	void setPaused(bool p){}
+	void set3d(const float pos[3],const float vel[3]){}
 };
 class gxSound {
 public:
@@ -26,6 +27,7 @@ public:
 	void setVolume(float v){ volume=v; }
 	void setPan(float p){ pan=p; }
 	gxChannel* play(){ gxChannel* c=new gxChannel(); c->playing=true; return c; }
+	gxChannel* play3d(const float pos[3],const float vel[3]){ return play(); }
 };
 class gxAudio {
 public:

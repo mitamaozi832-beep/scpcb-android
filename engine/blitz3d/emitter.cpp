@@ -11,7 +11,7 @@ Emitter::Emitter( const Emitter &t ){
 Emitter::~Emitter(){
 }
 
-void Emitter::beginRender( float tween ){
+bool Emitter::beginRender( float tween ){
 	Object::beginRender( tween );
 
 	vel=getRenderTform().v-pos;
