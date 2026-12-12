@@ -8,6 +8,22 @@ class gxRuntime;
 
 class gxScene {
 public:
+
+struct Matrix { float elements[4][3]; };
+struct RenderState {
+	float color[3];
+	float shininess, alpha;
+	int blend, fx;
+	struct TexState {
+		void* canvas;
+		const Matrix* matrix;
+		int blend, flags;
+		unsigned long bumpEnvMat[2][2];
+		unsigned long bumpEnvScale;
+		unsigned long bumpEnvOffset;
+	} tex_states[8];
+};
+
     gxRuntime* runtime;
     float clearColor[4] = {0.05f, 0.05f, 0.05f, 1.0f};
     bool fogEnabled = false;
