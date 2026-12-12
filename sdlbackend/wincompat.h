@@ -23,6 +23,8 @@ typedef unsigned int UINT;
 typedef unsigned int* WPARAM;
 typedef long* LPARAM;
 typedef long LRESULT;
+typedef long long LONGLONG;
+typedef int __int32; typedef long long __int64;
 typedef unsigned long DWORD;
 typedef unsigned short WORD;
 typedef struct { WORD wLeftMotorSpeed, wRightMotorSpeed; } XINPUT_VIBRATION;
@@ -132,10 +134,19 @@ inline int MessageBoxW(HWND h, const char* t, const char* c, UINT f) {
 #define memcpy_s(dst,dstSize,src,n) memcpy(dst,src,n)
 inline void* GetProcAddress(HMODULE m,const char* n){ return nullptr; }
 inline char* itoa(int v,char* buf,int base){ if(base==16) snprintf(buf,32,"%x",(unsigned)v); else if(base==2){ char t[33]; int i=0; unsigned u=(unsigned)v; if(u==0) t[i++]=48; while(u&&i<32){ t[i++]=48+(u&1); u>>=1; } for(int j=0;j<i;j++) buf[j]=t[i-1-j]; buf[i]=0; } else snprintf(buf,32,"%d",v); return buf; }
+#define Int32x32To64(a,b) ((LONGLONG)((long)(a))*((long)(b)))
 inline int putenv(const char* s){ return 0; }
 inline void ExitProcess(unsigned int c){ std::exit((int)c); }
 inline int MessageBoxW(HWND h,const void* t,const void* c,UINT f){ return 1; }
+inline HANDLE CreateFileA(const char* f,DWORD a,DWORD b,void* c,DWORD d,DWORD e,void* g){ return INVALID_HANDLE_VALUE; }
+inline BOOL ReadFile(HANDLE h,void* b,DWORD n,DWORD* r,void* o){ if(r)*r=0; return 0; }
+inline BOOL WriteFile(HANDLE h,const void* b,DWORD n,DWORD* w,void* o){ if(w)*w=0; return 0; }
+inline DWORD SetFilePointer(HANDLE h,long l,void* hi,DWORD m){ return 0; }
+inline BOOL CloseHandle(HANDLE h){ return 1; }
+inline DWORD GetFileSize(HANDLE h,void* hi){ return 0; }
 inline HMODULE LoadLibraryA(const char* n){ return nullptr; }
+inline HMODULE LoadLibrary(const char* n){ return nullptr; }
+inline bool FreeLibrary(HMODULE m){ return true; }
 
 #include <Windows.h>
 #include <cstdlib>

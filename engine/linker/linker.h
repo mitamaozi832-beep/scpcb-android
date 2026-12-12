@@ -28,6 +28,6 @@ public:
 	virtual void deleteModule(Module* mod);
 };
 
-extern "C" _declspec(dllexport) Linker * _cdecl linkerGetLinker();
+extern "C" Linker* linkerGetLinker();
 
 #endif
