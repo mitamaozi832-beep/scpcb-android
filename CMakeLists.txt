@@ -48,4 +48,4 @@ if(USE_SDL_MIXER)
 endif()
 
 add_executable(scpcb_sdl ${CMAKE_SOURCE_DIR}/sdlbackend/main.cpp)
-target_link_libraries(scpcb_sdl PRIVATE blitz3d_sdl SDL3::SDL3 ${CMAKE_DL_LIBS})
+target_link_libraries(scpcb_sdl PRIVATE blitz3d_sdl ${SDL3_LIBRARIES} ${CMAKE_DL_LIBS})
