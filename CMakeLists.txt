@@ -36,6 +36,8 @@ target_include_directories(blitz3d_sdl PUBLIC
 # SDL 后端优先（同名类 gxCanvas/gxGraphics 用 SDL 版）
 target_include_directories(blitz3d_sdl BEFORE PUBLIC ${CMAKE_SOURCE_DIR}/sdlbackend)
 
+target_compile_options(blitz3d_sdl PRIVATE -D_cdecl= -D__cdecl=)
+
 if(USE_SDL_MIXER)
     target_compile_definitions(blitz3d_sdl PRIVATE USE_SDL_MIXER=1)
 endif()
