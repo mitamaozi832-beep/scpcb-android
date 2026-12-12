@@ -11,7 +11,7 @@ void SkinModel::setBones( const vector<Object*> &bones ){
 	_surf_bones.resize( _bones.size() );
 }
 
-void SkinModel::render( const RenderContext &rc ){
+bool SkinModel::render( const RenderContext &rc ){
 
 	int k;
 	for( k=0;k<_bones.size();++k ){

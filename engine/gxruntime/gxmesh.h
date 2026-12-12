@@ -33,6 +33,7 @@ public:
     void unlock(){}
     void setVertex(int n,const float coords[3],const float normal[3],const float tex[2][2]){}
     void setVertex(int n,const void* v){}
+    void setVertex(int n,const float coords[3],const float normal[3],unsigned argb,const float tex[2][2]){}
     void setTriangle(int n,int v0,int v1,int v2){}
     int numTriangles(){ return (int)tris.size()/3; }
     void addVertex(const MeshVertex& v);
