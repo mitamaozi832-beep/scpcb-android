@@ -4,6 +4,7 @@
 
 #include <SDL3/SDL.h>
 #include <map>
+#include "gxdevice.h"
 #include <string>
 #include <vector>
 

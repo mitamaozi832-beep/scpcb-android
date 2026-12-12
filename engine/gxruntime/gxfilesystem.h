@@ -1,6 +1,13 @@
 #ifndef GXFILESYSTEM_H
 #define GXFILESYSTEM_H
 #include <string>
+class gxDir {
+public:
+	gxDir(){}
+	virtual ~gxDir(){}
+	virtual std::string getNextFile(){ return ""; }
+};
+
 class gxFileSystem {
 public:
 	gxFileSystem(){}
@@ -23,5 +30,8 @@ public:
 	virtual int tell(void* f){ return 0; }
 	virtual int size(void* f){ return 0; }
 	virtual bool eof(void* f){ return true; }
+	virtual gxDir* openDir(const std::string& name,int flags){ return new gxDir(); }
+	virtual gxDir* verifyDir(gxDir* d){ return d; }
+	virtual void closeDir(gxDir* d){ delete d; }
 };
 #endif
