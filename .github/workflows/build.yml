@@ -12,28 +12,42 @@ jobs:
       - name: 安装依赖
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq cmake make unzip wget ninja-build libsdl3-dev || sudo apt-get install -y -qq cmake make unzip wget ninja-build libSDL3-dev
+          sudo apt-get install -y -qq cmake make unzip wget ninja-build
 
-      - name: 下载并解压 Android NDK
+      - name: 下载 NDK
         run: |
           cd $HOME
-          echo "下载 NDK..."
           wget -q --tries=3 -O ndk.zip https://dl.google.com/android/repository/android-ndk-r27c-linux.zip
-          ls -la ndk.zip
           unzip -q -o ndk.zip
-          ls -d $HOME/android-ndk-*
           echo "NDK=$HOME/android-ndk-r27c" >> $GITHUB_ENV
+
+      - name: 编译 SDL3 for Android (arm64)
+        run: |
+          cd $HOME
+          wget -q --tries=3 -O sdl3.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-3.2.18/SDL3-3.2.18.tar.gz
+          tar xzf sdl3.tar.gz
+          cd SDL3-3.2.18
+          mkdir build-aarch64 && cd build-aarch64
+          cmake .. -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE=$HOME/android-ndk-r27c/build/cmake/android.toolchain.cmake \
+            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=24 \
+            -DSDL_SHARED=ON -DSDL_STATIC=OFF \
+            -DCMAKE_BUILD_TYPE=Release
+          ninja -j4
+          echo "SDL3_AARCH64=$HOME/SDL3-3.2.18/build-aarch64" >> $GITHUB_ENV
 
       - name: 编译引擎 so（arm64）
         run: |
           cd ${{ github.workspace }}
           mkdir -p build && cd build
-          cmake .. -DSDL3_DIR=/usr/lib/x86_64-linux-gnu/cmake/SDL3 -DCMAKE_C_FLAGS="-I/usr/include/SDL3" -DCMAKE_CXX_FLAGS="-I/usr/include/SDL3" \
+          cmake .. \
             -DCMAKE_SYSTEM_NAME=Android \
             -DCMAKE_ANDROID_ARCH_ABI=arm64-v8a \
             -DCMAKE_ANDROID_NDK=$HOME/android-ndk-r27c \
             -DCMAKE_ANDROID_STL_TYPE=c++_shared \
             -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_FLAGS="-I$HOME/SDL3-3.2.18/include" \
+            -DCMAKE_CXX_FLAGS="-I$HOME/SDL3-3.2.18/include" \
             -G Ninja
           ninja -j4
       - name: 上传产物
