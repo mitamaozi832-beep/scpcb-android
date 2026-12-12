@@ -52,11 +52,11 @@ public:
     void line(int x1,int y1,int x2,int y2){}
     void oval(int x,int y,int w,int h,bool solid=true){}
     void blit(int dx,int dy,gxCanvas* src,int sx,int sy,int sw,int sh,bool mask=false){}
-    void blitstretch(int dx,int dy,int dw,int dh,gxCanvas* src,int sx,int sy,int sw,int sh){}
+    void blitstretch(int dx,int dy,int dw,int dh,gxCanvas* src,int sx,int sy,int sw,int sh,bool solid=false){}
     void text(int x,int y,const std::string& s){}
     int getPixel(int x,int y){ return 0; }
     int getColor(int x,int y){ return 0; }
-    void getOrigin(int* x,int* y){ if(x)*x=0; if(y)*y=0; }
+    void getOrigin(int* x,int* y)const{ if(x)*x=0; if(y)*y=0; }
     void getViewport(int* x,int* y,int* w,int* h){ if(x)*x=0;if(y)*y=0;if(w)*w=width;if(h)*h=height; }
     int getDepth(){ return 32; }
     void lock(){}
@@ -67,8 +67,9 @@ public:
     void setPixel(int x,int y,unsigned c){}
     void setPixelFast(int x,int y,unsigned c){}
     void copyPixel(int dx,int dy,gxCanvas* src,int sx,int sy){}
-    void backup(){}
-    void restore(){}
+    void copyPixelFast(int dx,int dy,gxCanvas* src,int sx,int sy){}
+    void backup()const{}
+    void restore()const{}
     void setCubeFace(int f){}
     void setCubeMode(int m){}
 

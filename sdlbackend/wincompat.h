@@ -121,6 +121,8 @@ inline int MessageBoxW(HWND h, const char* t, const char* c, UINT f) {
 inline void* GetProcAddress(HMODULE m,const char* n){ return nullptr; }
 inline HMODULE LoadLibraryA(const char* n){ return nullptr; }
 
+#include <Windows.h>
+
 #endif
 
 #endif
