@@ -25,7 +25,12 @@ typedef unsigned long SIZE_T;
 
 #define TRUE 1
 #define FALSE 0
+#ifndef _declspec
+#define _declspec(x)
+#endif
+#ifndef CALLBACK
 #define CALLBACK
+#endif
 #define APIENTRY
 #define _stdcall
 #define __stdcall
