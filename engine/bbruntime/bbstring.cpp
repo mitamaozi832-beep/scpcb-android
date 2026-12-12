@@ -74,8 +74,8 @@ BBStr* bbTrim(BBStr* s) {
 	int n = 0;
 	int p = s->size();
 	// currently all characters above the standard ASCII range are simply not trimmed
-	while (n < s->size() && !isgraph_safe((byte)(*s)[n])) ++n;
-	while (p > n && !isgraph_safe((byte)(*s)[p - 1])) --p;
+	while (n < s->size() && !isgraph_safe((unsigned char)(*s)[n])) ++n;
+	while (p > n && !isgraph_safe((unsigned char)(*s)[p - 1])) --p;
 	*s = UTF8::substr(*s, n, p - n);
 	return s;
 }
