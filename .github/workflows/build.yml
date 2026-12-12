@@ -46,6 +46,7 @@ jobs:
             -DCMAKE_ANDROID_NDK=$HOME/android-ndk-r27c \
             -DCMAKE_ANDROID_STL_TYPE=c++_shared \
             -DCMAKE_BUILD_TYPE=Release \
+            -DSDL3_DIR=$HOME/SDL3-3.2.18/build-aarch64 \
             -DCMAKE_C_FLAGS="-I$HOME/SDL3-3.2.18/include" \
             -DCMAKE_CXX_FLAGS="-I$HOME/SDL3-3.2.18/include" \
             -G Ninja
