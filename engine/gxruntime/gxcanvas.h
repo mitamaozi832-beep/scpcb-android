@@ -14,6 +14,8 @@ public:
     gxRuntime* runtime;
     int width, height;
     bool lost;
+    int getWidth() const { return width; }
+    int getHeight() const { return height; }
 
     GLuint texture = 0;     // GLES 纹理
     GLuint fbo = 0;         // 帧缓冲（离屏 canvas）

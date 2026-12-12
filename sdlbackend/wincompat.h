@@ -14,7 +14,7 @@ typedef void* HINSTANCE;
 typedef void* HDC;
 typedef void* HICON;
 typedef void* HCURSOR;
-typedef void* HBRUSH;
+typedef void* HBRUSH; typedef void* HANDLE; typedef void* HMODULE; typedef void* HMODULE;
 typedef int   BOOL;
 typedef unsigned int UINT;
 typedef unsigned int* WPARAM;
