@@ -4,7 +4,9 @@ set(CMAKE_CXX_STANDARD 17)
 
 option(USE_SDL_MIXER "启用 SDL_mixer 音频" OFF)
 
-find_package(SDL3 REQUIRED)
+# 直接指定 SDL3（避免其 config 的 jar 引用问题）
+set(SDL3_INCLUDE_DIRS "$ENV{SDL3_INC}")
+set(SDL3_LIBRARIES "$ENV{SDL3_LIB}")
 
 # ---- 引擎核心（排除 Windows 版 gxruntime，用 sdlbackend 替代）----
 file(GLOB ENGINE_SRCS
