@@ -11,7 +11,7 @@ int main(int argc, char** argv) {
         fprintf(stderr, "SDL_Init failed: %s\n", SDL_GetError());
         return 1;
     }
-    extern int bbWinMain();   // TSS 引擎入口
+    extern "C" int bbWinMain();   // TSS 引擎入口
     int r = bbWinMain();
     SDL_Quit();
     return r;
