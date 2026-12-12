@@ -14,7 +14,7 @@ file(GLOB ENGINE_SRCS
     ${CMAKE_SOURCE_DIR}/engine/stdutil/*.cpp
 )
 # 排除 Windows 运行时/DLL 版
-list(FILTER ENGINE_SRCS EXCLUDE REGEX "gxruntime/")
+list(FILTER ENGINE_SRCS EXCLUDE REGEX "gxruntime/|userlibs|bblaunch|bbruntime_dll|CompilerGUI|freeimage/")
 list(FILTER ENGINE_SRCS EXCLUDE REGEX "userlibs|debugger|bbruntime_dll")
 
 # ---- SDL 后端 ----
@@ -29,6 +29,7 @@ target_include_directories(blitz3d_sdl PUBLIC
     ${CMAKE_SOURCE_DIR}/engine/blitz
     ${CMAKE_SOURCE_DIR}/engine/stdutil
     ${CMAKE_SOURCE_DIR}/sdlbackend
+    ${CMAKE_SOURCE_DIR}/sdlbackend/winstub
 )
 # SDL 后端优先（同名类 gxCanvas/gxGraphics 用 SDL 版）
 target_include_directories(blitz3d_sdl BEFORE PUBLIC ${CMAKE_SOURCE_DIR}/sdlbackend)
