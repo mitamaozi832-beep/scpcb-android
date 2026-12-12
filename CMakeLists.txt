@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 project(Blitz3D_SDL LANGUAGES CXX)
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 
 option(USE_SDL_MIXER "启用 SDL_mixer 音频" OFF)
 

@@ -12,6 +12,7 @@ public:
 	void setPan(float p){ pan=p; }
 	void setPitch(float p){ pitch=p; }
 	void setLoop(bool l){}
+	void setPaused(bool p){}
 };
 class gxSound {
 public:

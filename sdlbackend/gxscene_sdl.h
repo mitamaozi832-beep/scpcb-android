@@ -2,7 +2,7 @@
 #ifndef GXSCENE_SDL_H
 #define GXSCENE_SDL_H
 
-#include <GL/gl.h>
+#include <GLES3/gl3.h>
 
 class gxRuntime;
 

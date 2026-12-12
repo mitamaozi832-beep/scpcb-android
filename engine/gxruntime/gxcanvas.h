@@ -4,7 +4,7 @@
 #define GXCANVAS_SDL_H
 
 #include <SDL3/SDL.h>
-#include <GL/gl.h>
+#include <GLES3/gl3.h>
 #include <string>
 
 class gxRuntime;

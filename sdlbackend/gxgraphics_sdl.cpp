@@ -4,7 +4,7 @@
 #include "../engine/gxruntime/gxruntime.h"
 #include "../engine/gxruntime/gxcanvas.h"
 #include <SDL3/SDL.h>
-#include <OpenGL/gl.h>
+#include <GLES3/gl3.h>
 #include <cstdio>
 
 gxGraphics::gxGraphics(gxRuntime* rt, int w, int h, bool d3d)

@@ -2,7 +2,7 @@
 #ifndef GXMESH_SDL_H
 #define GXMESH_SDL_H
 
-#include <GL/gl.h>
+#include <GLES3/gl3.h>
 #include <vector>
 #include <string>
 

@@ -117,7 +117,7 @@ inline int MessageBoxW(HWND h, const char* t, const char* c, UINT f) {
 }
 
 #ifndef memcpy_s
-#define memcpy_s(dst,src,n) memcpy(dst,src,n)
+#define memcpy_s(dst,dstSize,src,n) memcpy(dst,src,n)
 #endif
 
 #endif

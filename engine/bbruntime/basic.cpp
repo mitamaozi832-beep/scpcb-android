@@ -1,3 +1,4 @@
+#include <format>
 #include "std.h"
 #include "bbsys.h"
 #include "../MultiLang/MultiLang.h"
@@ -37,10 +38,10 @@ static int next_handle;
 static std::map<int, BBObj*> handle_map;
 static std::map<BBObj*, int> object_map;
 
-static BBType _bbIntType(BBTYPE_INT);
-static BBType _bbFltType(BBTYPE_FLT);
-static BBType _bbStrType(BBTYPE_STR);
-static BBType _bbCStrType(BBTYPE_CSTR);
+BBType _bbIntType(BBTYPE_INT);
+BBType _bbFltType(BBTYPE_FLT);
+BBType _bbStrType(BBTYPE_STR);
+BBType _bbCStrType(BBTYPE_CSTR);
 
 static void* bbMalloc(int size) {
 	return malloc(size);
