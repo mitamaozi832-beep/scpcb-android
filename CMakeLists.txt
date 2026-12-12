@@ -30,6 +30,8 @@ target_include_directories(blitz3d_sdl PUBLIC
     ${CMAKE_SOURCE_DIR}/engine/stdutil
     ${CMAKE_SOURCE_DIR}/sdlbackend
     ${CMAKE_SOURCE_DIR}/sdlbackend/winstub
+    ${CMAKE_SOURCE_DIR}/engine/freetype/include
+    ${CMAKE_SOURCE_DIR}/engine/freetype/include/freetype
 )
 # SDL 后端优先（同名类 gxCanvas/gxGraphics 用 SDL 版）
 target_include_directories(blitz3d_sdl BEFORE PUBLIC ${CMAKE_SOURCE_DIR}/sdlbackend)
