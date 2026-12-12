@@ -5,6 +5,9 @@
 
 #include <SDL3/SDL.h>
 #include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
 #include <string>
 #include <vector>
 
@@ -128,6 +131,8 @@ inline int MessageBoxW(HWND h, const char* t, const char* c, UINT f) {
 #ifndef memcpy_s
 #define memcpy_s(dst,dstSize,src,n) memcpy(dst,src,n)
 inline void* GetProcAddress(HMODULE m,const char* n){ return nullptr; }
+inline int isgraph_safe(unsigned char c){ return c>=32 && c<127; }
+inline char* itoa(int v,char* buf,int base){ if(base==16) snprintf(buf,32,"%x",(unsigned)v); else if(base==2){ char t[33]; int i=0; unsigned u=(unsigned)v; if(u==0) t[i++]=48; while(u&&i<32){ t[i++]=48+(u&1); u>>=1; } for(int j=0;j<i;j++) buf[j]=t[i-1-j]; buf[i]=0; } else snprintf(buf,32,"%d",v); return buf; }
 inline int putenv(const char* s){ return 0; }
 inline void ExitProcess(unsigned int c){ std::exit((int)c); }
 inline int MessageBoxW(HWND h,const void* t,const void* c,UINT f){ return 1; }

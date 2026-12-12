@@ -3,6 +3,8 @@
 #include "../gxruntime/gxutf8.h"
 #include "../bbruntime/bbgraphics.h"
 #include <time.h>
+#include <sstream>
+#include <iomanip>
 #include "../MultiLang/MultiLang.h"
 
 #define CHKPOS(x, func) if(x < 0) ErrorLog(func, MultiLang::string_parameter_positive);
