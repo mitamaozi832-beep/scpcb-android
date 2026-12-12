@@ -114,6 +114,7 @@ gxRuntime* gxRuntime::openRuntime(void* hinst, const std::string& cmd_line, Debu
 void gxRuntime::closeRuntime(gxRuntime* rt) { delete rt; SDL_Quit(); }
 void* gxRuntime::sdlWindow() { return hwnd; }
 void* gxRuntime::sdlGLContext() { return sdl_ctx; }
+void gxRuntime::sdlSetWindow(void* w, void* ctx) { hwnd = w; sdl_ctx = ctx; }
 
 // gxRuntime 基类方法（bbRuntime 通过 gxRuntime* 调用）
 bool gxRuntime::idle() {
