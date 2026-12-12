@@ -9,7 +9,6 @@ void gxScene::setClearColor(float r, float g, float b) { clearColor[0] = r; clea
 
 void gxScene::setFog(bool on, float r, float g, float b, float n, float f) {
     fogEnabled = on; fogColor[0] = r; fogColor[1] = g; fogColor[2] = b; fogNear = n; fogFar = f;
-    if (on) {
 }
 
 void gxScene::clear() {

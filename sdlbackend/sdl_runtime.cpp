@@ -25,19 +25,19 @@ bool        g_sdl_quit   = false;
 // 文件系统（标准实现，可用）
 class SDLFileSystem : public gxFileSystem {
 public:
-    bool createDir(const std::string& d) override { return mkdir(d.c_str(), 0755) == 0 || errno == EEXIST; }
-    bool deleteDir(const std::string& d) override { return rmdir(d.c_str()) == 0; }
-    bool createFile(const std::string& f) override { std::ofstream o(f); return o.good(); }
-    bool deleteFile(const std::string& f) override { return remove(f.c_str()) == 0; }
-    bool copyFile(const std::string& a, const std::string& b) override {
+    bool createDir(const std::string& d) { return mkdir(d.c_str(), 0755) == 0 || errno == EEXIST; }
+    bool deleteDir(const std::string& d) { return rmdir(d.c_str()) == 0; }
+    bool createFile(const std::string& f) { std::ofstream o(f); return o.good(); }
+    bool deleteFile(const std::string& f) { return remove(f.c_str()) == 0; }
+    bool copyFile(const std::string& a, const std::string& b) {
         std::ifstream i(a, std::ios::binary); std::ofstream o(b, std::ios::binary);
         o << i.rdbuf(); return o.good();
     }
-    bool renameFile(const std::string& a, const std::string& b) override { return rename(a.c_str(), b.c_str()) == 0; }
-    bool setCurrentDir(const std::string& d) override { return chdir(d.c_str()) == 0; }
-    std::string getCurrentDir() const override { char b[1024]; return getcwd(b, sizeof(b)) ? b : ""; }
-    int getFileSize(const std::string& f) const override { struct stat s; return stat(f.c_str(), &s) ? -1 : (int)s.st_size; }
-    int getFileType(const std::string& f) const override { struct stat s; if (stat(f.c_str(), &s)) return 0; return S_ISDIR(s.st_mode) ? 2 : 1; }
+    bool renameFile(const std::string& a, const std::string& b) { return rename(a.c_str(), b.c_str()) == 0; }
+    bool setCurrentDir(const std::string& d) { return chdir(d.c_str()) == 0; }
+    std::string getCurrentDir() const { char b[1024]; return getcwd(b, sizeof(b)) ? b : ""; }
+    int getFileSize(const std::string& f) const { struct stat s; return stat(f.c_str(), &s) ? -1 : (int)s.st_size; }
+    int getFileType(const std::string& f) const { struct stat s; if (stat(f.c_str(), &s)) return 0; return S_ISDIR(s.st_mode) ? 2 : 1; }
 };
 
 // 定时器
@@ -45,14 +45,14 @@ class SDLGxTimer : public gxTimer {
     int hertz;
 public:
     SDLGxTimer(gxRuntime* rt, int h) : gxTimer(rt, h), hertz(h) {}
-    int wait() override { SDL_Delay(1000 / hertz); return 1000 / hertz; }
+    int wait() { SDL_Delay(1000 / hertz); return 1000 / hertz; }
 };
 
 // 运行时
 class SDLRuntime : public gxRuntime {
 public:
     SDLRuntime() {}
-    bool idle() override {
+    bool idle() {
         MSG msg;
         while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE)) {
             if (msg.message == WM_QUIT_COMPAT) return false;
@@ -62,27 +62,27 @@ public:
         }
         return !g_sdl_quit;
     }
-    bool delay(int ms) override { SDL_Delay(ms); return true; }
-    int getMilliSecs() override { return SDL_GetTicks(); }
-    void setTitle(const std::string& t, const std::string& c) override { SDL_SetWindowTitle((SDL_Window*)hwnd, t.c_str()); }
-    void setPointerVisible(bool v) override { SDL_ShowCursor(v); }
-    std::string commandLine() override { return cmd_line; }
-    std::string systemProperty(const std::string& t) override { return ""; }
-    int desktopWidth() override { return 1280; }
-    int desktopHeight() override { return 720; }
-    bool focus() override { return true; }
-    bool graphicsLost() override { return false; }
-    gxFileSystem* openFileSystem(int flags) override { return new SDLFileSystem(); }
-    void closeFileSystem(gxFileSystem* f) override { delete f; }
-    gxTimer* createTimer(int h) override { return new SDLGxTimer(this, h); }
-    void freeTimer(gxTimer* t) override { delete t; }
-    int getMemoryLoad() override { return 50; }
-    int getTotalPhys() override { return 4096; }
-    int getAvailPhys() override { return 2048; }
-    int getTotalVirtual() override { return 4096; }
-    int getAvailVirtual() override { return 2048; }
-    int getCurrPhys() override { return 2048; }
-    int callDll(const std::string& d, const std::string& f, const void* i, int is, void* o, int os) override { return 0; }
+    bool delay(int ms) { SDL_Delay(ms); return true; }
+    int getMilliSecs() { return SDL_GetTicks(); }
+    void setTitle(const std::string& t, const std::string& c) { SDL_SetWindowTitle((SDL_Window*)hwnd, t.c_str()); }
+    void setPointerVisible(bool v) { SDL_ShowCursor(v); }
+    std::string commandLine() { return cmd_line; }
+    std::string systemProperty(const std::string& t) { return ""; }
+    int desktopWidth() { return 1280; }
+    int desktopHeight() { return 720; }
+    bool focus() { return true; }
+    bool graphicsLost() { return false; }
+    gxFileSystem* openFileSystem(int flags) { return new SDLFileSystem(); }
+    void closeFileSystem(gxFileSystem* f) { delete f; }
+    gxTimer* createTimer(int h) { return new SDLGxTimer(this, h); }
+    void freeTimer(gxTimer* t) { delete t; }
+    int getMemoryLoad() { return 50; }
+    int getTotalPhys() { return 4096; }
+    int getAvailPhys() { return 2048; }
+    int getTotalVirtual() { return 4096; }
+    int getAvailVirtual() { return 2048; }
+    int getCurrPhys() { return 2048; }
+    int callDll(const std::string& d, const std::string& f, const void* i, int is, void* o, int os) { return 0; }
 private:
     std::string cmd_line;
 };
