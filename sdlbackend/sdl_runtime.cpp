@@ -65,7 +65,7 @@ public:
     bool delay(int ms) { SDL_Delay(ms); return true; }
     int getMilliSecs() { return SDL_GetTicks(); }
     void setTitle(const std::string& t, const std::string& c) { SDL_SetWindowTitle((SDL_Window*)hwnd, t.c_str()); }
-    void setPointerVisible(bool v) { SDL_ShowCursor(v); }
+    void setPointerVisible(bool v) { SDL_ShowCursor(); }
     std::string commandLine() { return cmd_line; }
     std::string systemProperty(const std::string& t) { return ""; }
     int desktopWidth() { return 1280; }
@@ -88,7 +88,6 @@ private:
 };
 
 // gxRuntime 静态接口（SDL 版）
-gxRuntime* gxRuntime::openRuntime(HINSTANCE hinst, const std::string& cmd_line, Debugger* d) {
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS)) {
         fprintf(stderr, "SDL_Init failed: %s\n", SDL_GetError());
         return nullptr;
@@ -114,42 +113,8 @@ gxRuntime* gxRuntime::openRuntime(HINSTANCE hinst, const std::string& cmd_line, 
 }
 void* gxRuntime::sdlWindow() { return hwnd; }
 void* gxRuntime::sdlGLContext() { return sdl_ctx; }
-void gxRuntime::sdlSetWindow(void* w, void* ctx) { sdl_ctx = ctx; }
-gxGraphics* gxRuntime::openGraphics(int w, int h, int d, int drv, int flags) {
     // 创建/返回 SDL/OpenGL ES 图形对象
     gxGraphics* g = new gxGraphics(this, w, h, flags & gxGraphics::GRAPHICS_3D);
     graphics = g;
     return g;
 }
-void gxRuntime::closeRuntime(gxRuntime* rt) { delete rt; SDL_Quit(); }
-void gxRuntime::asyncRun() {}
-void gxRuntime::asyncStop() {}
-void gxRuntime::asyncEnd() {}
-bool gxRuntime::execute(const std::string& c) { return false; }
-void gxRuntime::debugStop() {}
-bool gxRuntime::debugStmt(int, const char*) { return false; }
-void gxRuntime::debugEnter(void*, void*, const char*) {}
-void gxRuntime::debugLeave() {}
-void gxRuntime::debugInfo(const char*) {}
-void gxRuntime::debugError(const char*) {}
-void gxRuntime::debugLog(const char*) {}
-int gxRuntime::numGraphicsDrivers() { return 1; }
-void gxRuntime::graphicsDriverInfo(int, std::string* n, int* c) { *n = "SDL3"; *c = 1; }
-int gxRuntime::numGraphicsModes(int) { return 0; }
-void gxRuntime::graphicsModeInfo(int, int, int* w, int* h, int* d, int* c) { *w = *h = *d = 0; *c = 0; }
-void gxRuntime::windowedModeInfo(int* c) { *c = 1; }
-gxGraphics* gxRuntime::openGraphics(int, int, int, int, int) { return nullptr; }
-void gxRuntime::closeGraphics(gxGraphics*) {}
-gxInput* gxRuntime::openInput(int) { return nullptr; }
-void gxRuntime::closeInput(gxInput*) {}
-gxAudio* gxRuntime::openAudio(int) { return nullptr; }
-void gxRuntime::closeAudio(gxAudio*) {}
-void gxRuntime::calculateDPI() {}
-void gxRuntime::enableDirectInput(bool) {}
-int gxRuntime::getMemoryLoad() { return 50; }
-int gxRuntime::getTotalPhys() { return 4096; }
-int gxRuntime::getAvailPhys() { return 2048; }
-int gxRuntime::getTotalVirtual() { return 4096; }
-int gxRuntime::getAvailVirtual() { return 2048; }
-int gxRuntime::getCurrPhys() { return 2048; }
-void gxRuntime::updateMemoryStats() {}
