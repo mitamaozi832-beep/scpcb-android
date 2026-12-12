@@ -1,20 +1,16 @@
-// sdl_runtime.cpp —— gxRuntime 的 SDL3 实现（安卓移植核心，骨架版）
-// 说明：窗口/事件/文件系统已实现；图形(D3D→GLES)、输入、音频为骨架，需要继续补全
+// sdl_runtime.cpp —— gxRuntime 的 SDL3 实现（窗口/事件/文件系统/GL 上下文）
 #include "wincompat.h"
 #include <ft2build.h>
 #include FT_FREETYPE_H
 #include <cstdio>
 #include <cstring>
+#include <cerrno>
 #include <string>
 #include <vector>
 #include <fstream>
 #include <dirent.h>
 #include <sys/stat.h>
 
-SDL_Window* g_sdl_window = nullptr;
-bool        g_sdl_quit   = false;
-
-// ============ 图形：使用 SDL/OpenGL ES 版（替代 DirectX） ============
 #include "../engine/gxruntime/gxruntime.h"
 #include "gxgraphics_sdl.h"
 #include "../engine/gxruntime/gxinput.h"
@@ -22,7 +18,10 @@ bool        g_sdl_quit   = false;
 #include "../engine/gxruntime/gxfilesystem.h"
 #include "../engine/gxruntime/gxtimer.h"
 
-// 文件系统（标准实现，可用）
+SDL_Window* g_sdl_window = nullptr;
+bool        g_sdl_quit   = false;
+
+// ---------- 文件系统 ----------
 class SDLFileSystem : public gxFileSystem {
 public:
     bool createDir(const std::string& d) { return mkdir(d.c_str(), 0755) == 0 || errno == EEXIST; }
@@ -38,9 +37,12 @@ public:
     std::string getCurrentDir() const { char b[1024]; return getcwd(b, sizeof(b)) ? b : ""; }
     int getFileSize(const std::string& f) const { struct stat s; return stat(f.c_str(), &s) ? -1 : (int)s.st_size; }
     int getFileType(const std::string& f) const { struct stat s; if (stat(f.c_str(), &s)) return 0; return S_ISDIR(s.st_mode) ? 2 : 1; }
+    gxDir* openDir(const std::string& name, int flags) { return new gxDir(); }
+    gxDir* verifyDir(gxDir* d) { return d; }
+    void closeDir(gxDir* d) { delete d; }
 };
 
-// 定时器
+// ---------- 定时器 ----------
 class SDLGxTimer : public gxTimer {
     int hertz;
 public:
@@ -48,7 +50,7 @@ public:
     int wait() { SDL_Delay(1000 / hertz); return 1000 / hertz; }
 };
 
-// 运行时
+// ---------- 运行时 ----------
 class SDLRuntime : public gxRuntime {
 public:
     SDLRuntime() {}
@@ -56,16 +58,13 @@ public:
         MSG msg;
         while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE)) {
             if (msg.message == WM_QUIT_COMPAT) return false;
-            if (msg.message == WM_KEYDOWN || msg.message == WM_KEYUP) {
-                if (input) { /* 转发按键 */ }
-            }
         }
         return !g_sdl_quit;
     }
     bool delay(int ms) { SDL_Delay(ms); return true; }
-    int getMilliSecs() { return SDL_GetTicks(); }
+    int getMilliSecs() { return (int)SDL_GetTicks(); }
     void setTitle(const std::string& t, const std::string& c) { SDL_SetWindowTitle((SDL_Window*)hwnd, t.c_str()); }
-    void setPointerVisible(bool v) { SDL_ShowCursor(); }
+    void setPointerVisible(bool v) { if (v) SDL_ShowCursor(); else SDL_HideCursor(); }
     std::string commandLine() { return cmd_line; }
     std::string systemProperty(const std::string& t) { return ""; }
     int desktopWidth() { return 1280; }
@@ -76,23 +75,28 @@ public:
     void closeFileSystem(gxFileSystem* f) { delete f; }
     gxTimer* createTimer(int h) { return new SDLGxTimer(this, h); }
     void freeTimer(gxTimer* t) { delete t; }
-    int getMemoryLoad() { return 50; }
-    int getTotalPhys() { return 4096; }
-    int getAvailPhys() { return 2048; }
-    int getTotalVirtual() { return 4096; }
-    int getAvailVirtual() { return 2048; }
-    int getCurrPhys() { return 2048; }
     int callDll(const std::string& d, const std::string& f, const void* i, int is, void* o, int os) { return 0; }
+    gxGraphics* openGraphics(int w, int h, int d, int drv, int flags) {
+        gxGraphics* g = new gxGraphics(this, w, h, flags & gxGraphics::GRAPHICS_3D);
+        graphics = g;
+        return g;
+    }
+    void closeGraphics(gxGraphics* g) { delete g; }
+    gxInput* openInput(int flags) { if (!input) input = new gxInput(this); return input; }
+    void closeInput(gxInput* i) {}
+    gxAudio* openAudio(int flags) { if (!audio) audio = new gxAudio(this); return audio; }
+    void closeAudio(gxAudio* a) {}
+    gxTimer* createTimerPublic(int h) { return new SDLGxTimer(this, h); }
 private:
     std::string cmd_line;
 };
 
-// gxRuntime 静态接口（SDL 版）
+// ---------- gxRuntime 接口 ----------
+gxRuntime* gxRuntime::openRuntime(void* hinst, const std::string& cmd_line, Debugger* d) {
     if (!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS)) {
         fprintf(stderr, "SDL_Init failed: %s\n", SDL_GetError());
         return nullptr;
     }
-    // 请求 OpenGL ES 3 上下文
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
@@ -100,21 +104,33 @@ private:
     rt->hwnd = CreateWindowExW(0, "Blitz3D", "SCP-CB", WS_VISIBLE | WS_CAPTION, 0, 0, 1280, 720,
                                nullptr, nullptr, hinst, nullptr);
     ShowWindow(rt->hwnd, 1); UpdateWindow(rt->hwnd);
-    // 创建 GL 上下文
     SDL_GLContext ctx = SDL_GL_CreateContext((SDL_Window*)rt->hwnd);
     if (ctx) SDL_GL_MakeCurrent((SDL_Window*)rt->hwnd, ctx);
     rt->sdlSetWindow(rt->hwnd, ctx);
-    // 初始化 freetype（字体）
-    {
-        FT_Library lib = nullptr;
-        if (FT_Init_FreeType(&lib) == 0) rt->ftLib = lib;
-    }
+    FT_Library lib = nullptr;
+    if (FT_Init_FreeType(&lib) == 0) rt->ftLib = lib;
     return rt;
 }
+void gxRuntime::closeRuntime(gxRuntime* rt) { delete rt; SDL_Quit(); }
 void* gxRuntime::sdlWindow() { return hwnd; }
 void* gxRuntime::sdlGLContext() { return sdl_ctx; }
-    // 创建/返回 SDL/OpenGL ES 图形对象
+
+// gxRuntime 基类方法（bbRuntime 通过 gxRuntime* 调用）
+bool gxRuntime::idle() {
+    MSG msg;
+    while (PeekMessageW(&msg, nullptr, 0, 0, PM_REMOVE)) {
+        if (msg.message == WM_QUIT_COMPAT) return false;
+    }
+    return !g_sdl_quit;
+}
+bool gxRuntime::delay(int ms) { SDL_Delay(ms); return true; }
+gxGraphics* gxRuntime::openGraphics(int w, int h, int d, int drv, int flags) {
     gxGraphics* g = new gxGraphics(this, w, h, flags & gxGraphics::GRAPHICS_3D);
     graphics = g;
     return g;
 }
+void gxRuntime::closeGraphics(gxGraphics* g) { delete g; }
+void gxRuntime::flip(bool vwait) { if (graphics) graphics->flip(vwait); }
+void gxRuntime::moveMouse(int x, int y) {}
+int gxRuntime::desktopWidth() { return 1280; }
+int gxRuntime::desktopHeight() { return 720; }
