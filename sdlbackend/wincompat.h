@@ -20,7 +20,7 @@ typedef unsigned int UINT;
 typedef unsigned int* WPARAM;
 typedef long* LPARAM;
 typedef long LRESULT;
-typedef unsigned int DWORD;
+typedef unsigned long DWORD;
 typedef unsigned long SIZE_T;
 
 #define TRUE 1
@@ -71,7 +71,7 @@ struct WNDCLASS {
 #define WS_SIZEBOX 0x00040000
 
 // ---- 矩形 ----
-struct RECT { long left, top, right, bottom; };
+typedef struct RECT { long left, top, right, bottom; } RECT;
 
 // 全局 SDL 窗口（由后端设置）
 extern SDL_Window* g_sdl_window;
