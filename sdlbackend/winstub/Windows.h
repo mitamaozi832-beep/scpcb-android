@@ -4,6 +4,7 @@
 typedef char TCHAR;
 #define MAX_PATH 260
 #define DECLARE_HANDLE(name) typedef void* name
+typedef struct { DWORD dwLowDateTime, dwHighDateTime; } FILETIME;
 DECLARE_HANDLE(HZIP);
 typedef struct { DWORD dwFileAttributes; FILETIME ftCreationTime, ftLastAccessTime, ftLastWriteTime; DWORD nFileSizeHigh, nFileSizeLow; DWORD dwReserved0, dwReserved1; char cFileName[260]; char cAlternateFileName[14]; } WIN32_FIND_DATA;
 typedef WIN32_FIND_DATA WIN32_FIND_DATAA;
