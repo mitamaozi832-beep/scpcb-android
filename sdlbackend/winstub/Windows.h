@@ -1,4 +1,9 @@
 #pragma once
+#pragma pack(push,1)
+typedef struct { unsigned short bfType; unsigned long bfSize; unsigned short bfReserved1,bfReserved2; unsigned long bfOffBits; } BITMAPFILEHEADER;
+typedef struct { unsigned long biSize; long biWidth,biHeight; unsigned short biPlanes,biBitCount; unsigned long biCompression,biSizeImage,biXPelsPerMeter,biYPelsPerMeter,biClrUsed,biClrImportant; } BITMAPINFOHEADER;
+typedef struct { BITMAPINFOHEADER bmiHeader; unsigned long bmiColors[256]; } BITMAPINFO;
+#pragma pack(pop)
 #include <cstring>
 #include "../wincompat.h"
 typedef char TCHAR;

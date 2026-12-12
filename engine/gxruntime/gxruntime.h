@@ -14,6 +14,8 @@
 class Debugger;
 class gxRuntime {
 public:
+	enum { GFXMODECAPS_3D = 1 };
+	enum { GMODE_NONE=0, GMODE_SCALED=1, GMODE_FIXED=2, GMODE_EXCLUSIVE=3 };
 	void* hwnd = nullptr; void* hinst = nullptr;
 	gxAudio* audio = nullptr; gxInput* input = nullptr; gxGraphics* graphics = nullptr; gxFileSystem* fileSystem = nullptr;
 	float scale_x = 1.0f, scale_y = 1.0f;

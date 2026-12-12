@@ -51,7 +51,7 @@ public:
     void rect(int x,int y,int w,int h,bool solid=true){}
     void line(int x1,int y1,int x2,int y2){}
     void oval(int x,int y,int w,int h,bool solid=true){}
-    void blit(int dx,int dy,gxCanvas* src,int sx,int sy,int sw,int sh){}
+    void blit(int dx,int dy,gxCanvas* src,int sx,int sy,int sw,int sh,bool mask=false){}
     void blitstretch(int dx,int dy,int dw,int dh,gxCanvas* src,int sx,int sy,int sw,int sh){}
     void text(int x,int y,const std::string& s){}
     int getPixel(int x,int y){ return 0; }
@@ -62,6 +62,13 @@ public:
     void lock(){}
     void unlock(){}
     int getPixelFast(int x,int y){ return 0; }
+
+    unsigned getMask(){ return 0; }
+    void setPixel(int x,int y,unsigned c){}
+    void setPixelFast(int x,int y,unsigned c){}
+    void copyPixel(int dx,int dy,gxCanvas* src,int sx,int sy){}
+    void backup(){}
+    void restore(){}
     void setCubeFace(int f){}
     void setCubeMode(int m){}
 
