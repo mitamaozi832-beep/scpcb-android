@@ -1,0 +1,13 @@
+stages:
+  - build
+
+build_engine:
+  stage: build
+  image: ubuntu:22.04
+  script:
+    - apt-get update -qq && apt-get install -y -qq cmake g++ make git
+    - cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+    - cmake --build build -j4
+  artifacts:
+    paths:
+      - build/

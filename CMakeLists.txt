@@ -1,0 +1,41 @@
+cmake_minimum_required(VERSION 3.16)
+project(Blitz3D_SDL LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+
+option(USE_SDL_MIXER "启用 SDL_mixer 音频" OFF)
+
+# ---- 引擎核心（排除 Windows 版 gxruntime，用 sdlbackend 替代）----
+file(GLOB ENGINE_SRCS
+    ${CMAKE_SOURCE_DIR}/engine/blitz3d/*.cpp
+    ${CMAKE_SOURCE_DIR}/engine/bbruntime/*.cpp
+    ${CMAKE_SOURCE_DIR}/engine/compiler/*.cpp
+    ${CMAKE_SOURCE_DIR}/engine/blitz/*.cpp
+    ${CMAKE_SOURCE_DIR}/engine/linker/*.cpp
+    ${CMAKE_SOURCE_DIR}/engine/stdutil/*.cpp
+)
+# 排除 Windows 运行时/DLL 版
+list(FILTER ENGINE_SRCS EXCLUDE REGEX "gxruntime/")
+list(FILTER ENGINE_SRCS EXCLUDE REGEX "userlibs|debugger|bbruntime_dll")
+
+# ---- SDL 后端 ----
+file(GLOB SDL_SRCS ${CMAKE_SOURCE_DIR}/sdlbackend/*.cpp)
+
+add_library(blitz3d_sdl STATIC ${ENGINE_SRCS} ${SDL_SRCS})
+target_include_directories(blitz3d_sdl PUBLIC
+    ${CMAKE_SOURCE_DIR}/engine
+    ${CMAKE_SOURCE_DIR}/engine/blitz3d
+    ${CMAKE_SOURCE_DIR}/engine/bbruntime
+    ${CMAKE_SOURCE_DIR}/engine/compiler
+    ${CMAKE_SOURCE_DIR}/engine/blitz
+    ${CMAKE_SOURCE_DIR}/engine/stdutil
+    ${CMAKE_SOURCE_DIR}/sdlbackend
+)
+# SDL 后端优先（同名类 gxCanvas/gxGraphics 用 SDL 版）
+target_include_directories(blitz3d_sdl BEFORE PUBLIC ${CMAKE_SOURCE_DIR}/sdlbackend)
+
+if(USE_SDL_MIXER)
+    target_compile_definitions(blitz3d_sdl PRIVATE USE_SDL_MIXER=1)
+endif()
+
+add_executable(scpcb_sdl ${CMAKE_SOURCE_DIR}/sdlbackend/main.cpp)
+target_link_libraries(scpcb_sdl PRIVATE blitz3d_sdl ${CMAKE_DL_LIBS})

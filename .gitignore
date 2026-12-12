@@ -1,0 +1,5 @@
+assets/GFX/
+assets/SFX/
+build/
+*.o
+*.so
