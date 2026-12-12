@@ -1,177 +1,50 @@
+// gxruntime.h —— SDL/EGL 版运行时（替代 DirectX 版）
 #ifndef GXRUNTIME_H
 #define GXRUNTIME_H
-
-#include <Windows.h>
-#include <psapi.h>
 #include <string>
 #include <vector>
-#include <intrin.h>
-
+#include <set>
+#include <map>
 #include "gxaudio.h"
 #include "gxinput.h"
 #include "gxgraphics.h"
 #include "gxfilesystem.h"
 #include "gxtimer.h"
-
-#include "../debugger/debugger.h"
-
+#include "../sdlbackend/wincompat.h"
+class Debugger;
 class gxRuntime {
-	/***** INTERNAL INTERFACE *****/
 public:
-
-	HWND hwnd;
-	HINSTANCE hinst;
-
-	gxAudio* audio;
-	gxInput* input;
-	gxGraphics* graphics;
-	gxFileSystem* fileSystem;
-
-	float scale_x = .0f, scale_y = .0f;
-
-	void flip(bool vwait);
-	void moveMouse(int x, int y);
-
-	LRESULT windowProc(HWND hwnd, UINT msg, WPARAM w, LPARAM l);
-
-	struct GfxMode;
-	struct GfxDriver;
-
+	void* hwnd = nullptr; void* hinst = nullptr;
+	gxAudio* audio = nullptr; gxInput* input = nullptr; gxGraphics* graphics = nullptr; gxFileSystem* fileSystem = nullptr;
+	float scale_x = 1.0f, scale_y = 1.0f;
+	void flip(bool vwait); void moveMouse(int x, int y);
+	void asyncStop(){} void asyncRun(){} void asyncEnd(){}
+	bool execute(const std::string& cmd){ return false; }
+	void setTitle(const std::string& t, const std::string& c){}
+	int getMilliSecs(); void setPointerVisible(bool v);
+	std::string commandLine(); std::string systemProperty(const std::string& t){ return ""; }
+	void debugStop(){} bool debugStmt(int pos,const char* file){ return false; }
+	void debugEnter(void* f,void* e,const char* fn){} void debugLeave(){} void debugInfo(const char* t){} void debugError(const char* t){} void debugLog(const char* t){}
+	int numGraphicsDrivers(){ return 1; } void graphicsDriverInfo(int d,std::string* n,int* c){ if(n)*n="SDL3"; if(c)*c=1; }
+	int numGraphicsModes(int d){ return 0; } void graphicsModeInfo(int d,int m,int* w,int* h,int* dep,int* c){}
+	void windowedModeInfo(int* c){ if(c)*c=1; }
+	gxAudio* openAudio(int flags){ if(!audio) audio=new gxAudio(this); return audio; } void closeAudio(gxAudio* a){}
+	gxInput* openInput(int flags){ if(!input) input=new gxInput(this); return input; } void closeInput(gxInput* i){}
+	gxGraphics* openGraphics(int w,int h,int d,int drv,int flags); void closeGraphics(gxGraphics* g);
+	bool graphicsLost(){ return false; } bool focus(){ return true; }
+	int desktopWidth(); int desktopHeight();
+	gxFileSystem* openFileSystem(int flags){ if(!fileSystem) fileSystem=new gxFileSystem(); return fileSystem; } void closeFileSystem(gxFileSystem* f){}
+	gxTimer* createTimer(int h); void freeTimer(gxTimer* t){ delete t; }
+	void calculateDPI(){} void enableDirectInput(bool){} int directInputEnabled(){ return 0; }
+	int callDll(const std::string& d,const std::string& f,const void* i,int is,void* o,int os){ return 0; }
+	int getMemoryLoad(){ return 50; } int getTotalPhys(){ return 4096; } int getAvailPhys(){ return 2048; }
+	int getTotalVirtual(){ return 4096; } int getAvailVirtual(){ return 2048; } int getCurrPhys(){ return 2048; } void updateMemoryStats(){}
+	void* sdlWindow(); void* sdlGLContext(); void sdlSetWindow(void* w,void* ctx);
+	void* sdl_ctx=nullptr; void* ftLib=nullptr; void* ftLibrary(){ return ftLib; }
+	static gxRuntime* openRuntime(void* hinst,const std::string& cmd_line,Debugger* d);
+	static void closeRuntime(gxRuntime* rt);
+	bool idle(); bool delay(int ms);
 private:
-	gxRuntime(HINSTANCE hinst, const std::string& cmd_line, HWND hwnd);
-	~gxRuntime();
-
-	void paint();
-	void suspend();
-	void forceSuspend();
-	void resume();
-	void forceResume();
-	void backupWindowState();
-	void restoreWindowState();
-
-	RECT t_rect;
-	int t_style;
-	std::string cmd_line;
-	bool pointer_visible;
-	std::string app_title;
-	std::string app_close;
-
-	bool setDisplayMode(int w, int h, int d, bool d3d, IDirectDraw7* dd);
-	gxGraphics* openWindowedGraphics(int w, int h, int d, bool d3d);
-	gxGraphics* openExclusiveGraphics(int w, int h, int d, bool d3d);
-
-	bool enum_all;
-	std::vector<GfxDriver*> drivers;
-	GfxDriver* curr_driver;
-	int use_di;
-
-	void enumGfx();
-	void denumGfx();
-
-	void resetInput();
-	void pauseAudio();
-	void resumeAudio();
-	void restoreGraphics();
-	void acquireInput();
-	void unacquireInput();
-
-	/***** APP INTERFACE *****/
-public:
-	static gxRuntime* openRuntime(HINSTANCE hinst, const std::string& cmd_line, Debugger* debugger);
-	static void closeRuntime(gxRuntime* runtime);
-
-	void asyncStop();
-	void asyncRun();
-	void asyncEnd();
-
-
-	/***** GX INTERFACE *****/
-public:
-	enum {
-		GFXMODECAPS_3D = 1
-	};
-	enum {
-		GMODE_NONE = 0,
-		GMODE_SCALED = 1,
-		GMODE_FIXED = 2,
-		GMODE_EXCLUSIVE = 3 //IDK what exclusive mode is -Aesthetical
-	};
-
-	//return true if program should continue, or false for quit.
-	bool idle();
-	bool delay(int ms);
-
-	bool execute(const std::string& cmd);
-	void setTitle(const std::string& title, const std::string& close);
-	int  getMilliSecs();
-	void setPointerVisible(bool vis);
-
-	std::string commandLine();
-
-	std::string systemProperty(const std::string& t);
-
-	void debugStop();
-	bool debugStmt(int pos, const char* file);
-	void debugEnter(void* frame, void* env, const char* func);
-	void debugLeave();
-	void debugInfo(const char* t);
-	void debugError(const char* t);
-	void debugLog(const char* t);
-
-	int numGraphicsDrivers();
-	void graphicsDriverInfo(int driver, std::string* name, int* caps);
-
-	int numGraphicsModes(int driver);
-	void graphicsModeInfo(int driver, int mode, int* w, int* h, int* d, int* caps);
-
-	void windowedModeInfo(int* caps);
-
-	gxAudio* openAudio(int flags);
-	void closeAudio(gxAudio* audio);
-
-	gxInput* openInput(int flags);
-	void closeInput(gxInput* input);
-
-	gxGraphics* openGraphics(int w, int h, int d, int driver, int flags);
-	void closeGraphics(gxGraphics* graphics);
-	bool graphicsLost();
-	bool focus();
-	int desktopWidth();
-	int desktopHeight();
-
-	gxFileSystem* openFileSystem(int flags);
-	void closeFileSystem(gxFileSystem* filesys);
-
-	gxTimer* createTimer(int hertz);
-	void freeTimer(gxTimer* timer);
-
-	void calculateDPI();
-
-	void enableDirectInput(bool use);
-	int  directInputEnabled() { return use_di; }
-
-	int callDll(const std::string& dll, const std::string& func, const void* in, int in_sz, void* out, int out_sz);
-
-	// SDL 后端扩展（非 DirectX 平台）
-	void* sdlWindow();
-	void* sdlGLContext();
-	void  sdlSetWindow(void* w, void* ctx);
-	void* sdl_ctx = nullptr;
-	void* ftLib = nullptr;
-	void* ftLibrary() { return ftLib; }
-
-	OSVERSIONINFO osinfo;
-	MEMORYSTATUSEX statex;
-	PROCESS_MEMORY_COUNTERS pmc;
-	DEVMODE devmode;
-
-	int getMemoryLoad();
-	int getTotalPhys();
-	int getAvailPhys();
-	int getTotalVirtual();
-	int getAvailVirtual();
-	int getCurrPhys();
-	void updateMemoryStats();
+	gxRuntime(){} ~gxRuntime(){}
 };
-
 #endif

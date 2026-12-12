@@ -1,47 +1,49 @@
-#ifndef GXAUDIO_H
-#define GXAUDIO_H
+// gxaudio_sdl.h —— gxAudio/gxSound 的 SDL_mixer 版
+#ifndef GXAudio_SDL_H
+#define GXAudio_SDL_H
 
 #include <string>
-
-#include "gxsound.h"
+#include <map>
+#include <vector>
 
 class gxRuntime;
-struct FSOUND_SAMPLE;
+
+class gxSound {
+public:
+    std::string file;
+    bool loaded = false;
+    // SDL_mixer 资源
+    void* chunk = nullptr;   // Mix_Chunk*
+    gxSound() {}
+    ~gxSound();
+};
+
+class gxChannel {
+public:
+    int channel = -1;
+    bool playing = false;
+};
 
 class gxAudio {
 public:
-	gxRuntime* runtime;
+    gxRuntime* runtime;
+    bool inited = false;
+    std::map<std::string, gxSound*> sounds;
+    int musicChannel = -1;
+    void* music = nullptr;   // Mix_Music*
 
-	gxAudio(gxRuntime* runtime);
-	~gxAudio();
+    gxAudio(gxRuntime* rt);
+    ~gxAudio();
 
-	gxChannel* play(FSOUND_SAMPLE* sample);
-	gxChannel* play3d(FSOUND_SAMPLE* sample, const float pos[3], const float vel[3]);
-
-	void pause();
-	void resume();
-
-private:
-
-	/***** GX INTERFACE *****/
-public:
-	enum {
-		CD_MODE_ONCE = 1, CD_MODE_LOOP, CD_MODE_ALL
-	};
-
-	gxSound* loadSound(const std::string& filename, bool use_3d);
-	gxSound* verifySound(gxSound* sound);
-	void freeSound(gxSound* sound);
-
-	void setPaused(bool paused);	//master pause
-	void setVolume(float volume);	//master volume
-
-	void set3dOptions(float roll, float dopp, float dist);
-
-	void set3dListener(const float pos[3], const float vel[3], const float forward[3], const float up[3]);
-
-	gxChannel* playCDTrack(int track, int mode);
-	gxChannel* playFile(const std::string& filename, bool use_3d, int mode);
+    bool init(int flags);
+    gxSound* loadSound(const std::string& file, bool use3d);
+    gxSound* verifySound(gxSound* s);
+    void freeSound(gxSound* s);
+    gxChannel* play(gxSound* s);
+    gxChannel* play3d(gxSound* s, const float pos[3], const float vel[3]);
+    void pause();
+    void resume();
+    void setPaused(bool p);
 };
 
 #endif

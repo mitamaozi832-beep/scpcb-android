@@ -1,37 +1,27 @@
 #ifndef GXFILESYSTEM_H
 #define GXFILESYSTEM_H
-
 #include <string>
-#include <filesystem>
-
-#include "gxdir.h"
-
 class gxFileSystem {
 public:
-	gxFileSystem();
-	~gxFileSystem();
-
-	/***** GX INTERFACE *****/
-public:
-	enum {
-		FILE_TYPE_NONE = 0, FILE_TYPE_FILE = 1, FILE_TYPE_DIR = 2
-	};
-
-	bool createDir(const std::string& dir);
-	bool deleteDir(const std::string& dir);
-	bool createFile(const std::string& file);
-	bool deleteFile(const std::string& file);
-	bool copyFile(const std::string& src, const std::string& dest);
-	bool renameFile(const std::string& src, const std::string& dest);
-	bool setCurrentDir(const std::string& dir);
-
-	std::string getCurrentDir()const;
-	int getFileSize(const std::string& name)const;
-	int getFileType(const std::string& name)const;
-
-	gxDir* openDir(const std::string& name, int flags);
-	gxDir* verifyDir(gxDir* d);
-	void closeDir(gxDir* dir);
+	gxFileSystem(){}
+	virtual ~gxFileSystem(){}
+	virtual bool createDir(const std::string& d){ return false; }
+	virtual bool deleteDir(const std::string& d){ return false; }
+	virtual bool createFile(const std::string& f){ return false; }
+	virtual bool deleteFile(const std::string& f){ return false; }
+	virtual bool copyFile(const std::string& a,const std::string& b){ return false; }
+	virtual bool renameFile(const std::string& a,const std::string& b){ return false; }
+	virtual bool setCurrentDir(const std::string& d){ return false; }
+	virtual std::string getCurrentDir() const { return ""; }
+	virtual int getFileSize(const std::string& f) const { return -1; }
+	virtual int getFileType(const std::string& f) const { return 0; }
+	virtual void* openFile(const std::string& f,int mode){ return nullptr; }
+	virtual void closeFile(void* f){}
+	virtual int read(void* f,void* p,int n){ return 0; }
+	virtual int write(void* f,const void* p,int n){ return 0; }
+	virtual int seek(void* f,int n){ return 0; }
+	virtual int tell(void* f){ return 0; }
+	virtual int size(void* f){ return 0; }
+	virtual bool eof(void* f){ return true; }
 };
-
 #endif

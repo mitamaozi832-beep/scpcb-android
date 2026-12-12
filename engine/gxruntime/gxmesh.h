@@ -1,70 +1,38 @@
-#ifndef GXMESH_H
-#define GXMESH_H
+// gxmesh_sdl.h —— gxMesh 的 SDL/OpenGL ES 版（3D 网格）
+#ifndef GXMESH_SDL_H
+#define GXMESH_SDL_H
 
-#include <d3d.h>
+#include <GL/gl.h>
+#include <vector>
+#include <string>
 
-class gxGraphics;
+class gxRuntime;
+
+struct MeshVertex {
+    float x, y, z;      // 位置
+    float nx, ny, nz;   // 法线
+    float u, v;         // UV
+};
 
 class gxMesh {
 public:
+    gxRuntime* runtime;
+    std::vector<MeshVertex> verts;
+    std::vector<unsigned int> tris;
 
-	gxMesh(gxGraphics* graphics, IDirect3DVertexBuffer7* verts, WORD* indicies, int max_verts, int max_tris);
-	~gxMesh();
+    GLuint vbo = 0, ebo = 0;
+    int primType = 0;   // 0=points 1=lines 2=triangles 3=tri-strip ...
 
-	int maxVerts()const { return max_verts; }
-	int maxTris()const { return max_tris; }
+    gxMesh(gxRuntime* rt);
+    ~gxMesh();
 
-	bool dirty()const { return mesh_dirty; }
-
-	void render(int first_vert, int vert_cnt, int first_tri, int tri_cnt);
-
-	void backup();
-	void restore();
-
-private:
-	struct dxVertex {
-		float coords[3];
-		float normal[3];
-		unsigned argb;
-		float tex_coords[4];
-	};
-
-	gxGraphics* graphics;
-	IDirect3DVertexBuffer7* vertex_buff;
-	WORD* tri_indices;
-
-	int max_verts, max_tris;
-	bool mesh_dirty;
-	dxVertex* locked_verts;
-
-	/***** GX INTERFACE *****/
-public:
-	bool lock(bool all);
-	void unlock();
-
-	//VERY NAUGHTY!!!!!
-	void setVertex(int n, const void* v) {
-		memcpy(locked_verts + n, v, sizeof(dxVertex));
-	}
-	void setVertex(int n, const float coords[3], const float normal[3], const float tex_coords[2][2]) {
-		dxVertex* t = locked_verts + n;
-		memcpy(t->coords, coords, 12);
-		memcpy(t->normal, normal, 12);
-		t->argb = 0xffffffff;
-		memcpy(t->tex_coords, tex_coords, 16);
-	}
-	void setVertex(int n, const float coords[3], const float normal[3], unsigned argb, const float tex_coords[2][2]) {
-		dxVertex* t = locked_verts + n;
-		memcpy(t->coords, coords, 12);
-		memcpy(t->normal, normal, 12);
-		t->argb = argb;
-		memcpy(t->tex_coords, tex_coords, 16);
-	}
-	void setTriangle(int n, int v0, int v1, int v2) {
-		tri_indices[n * 3] = v0;
-		tri_indices[n * 3 + 1] = v1;
-		tri_indices[n * 3 + 2] = v2;
-	}
+    void create();
+    void destroy();
+    void render();
+    void addVertex(const MeshVertex& v);
+    void addTriangle(unsigned int a, unsigned int b, unsigned int c);
+    void setVerts(const void* data, int count);   // 从引擎缓冲上传
+    void setTris(const void* data, int count);
 };
 
 #endif
