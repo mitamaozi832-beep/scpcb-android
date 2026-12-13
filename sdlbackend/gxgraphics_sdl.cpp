@@ -32,6 +32,8 @@ void gxGraphics::flip(bool wait) {
     // 清屏（占位；真正的 back_canvas 渲染在后续实现）
     glClearColor(0.05f, 0.05f, 0.05f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    // 画触屏按钮/摇杆
+    if (runtime && runtime->input && back_canvas) runtime->input->render(back_canvas);
     SDL_GL_SwapWindow(window);
     if (wait) vwait();
 }
