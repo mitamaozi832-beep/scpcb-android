@@ -163,19 +163,19 @@ bool stream_destroy() {
 }
 
 void stream_link(void(*rtSym)(const char*, void*)) {
-	rtSym("%Eof%stream", (void*)bbEof);
-	rtSym("%ReadAvail%stream", (void*)bbReadAvail);
-	rtSym("%ReadByte%stream", (void*)bbReadByte);
-	rtSym("%ReadShort%stream", (void*)bbReadShort);
-	rtSym("%ReadInt%stream", (void*)bbReadInt);
-	rtSym("#ReadFloat%stream", (void*)bbReadFloat);
-	rtSym("$ReadString%stream", (void*)bbReadString);
-	rtSym("$ReadLine%stream", (void*)bbReadLine);
-	rtSym("WriteByte%stream%byte", (void*)bbWriteByte);
-	rtSym("WriteShort%stream%short", (void*)bbWriteShort);
-	rtSym("WriteInt%stream%int", (void*)bbWriteInt);
-	rtSym("WriteFloat%stream#float", (void*)bbWriteFloat);
-	rtSym("WriteString%stream$string", (void*)bbWriteString);
-	rtSym("WriteLine%stream$string", (void*)bbWriteLine);
-	rtSym("CopyStream%src_stream%dest_stream%buffer_size=16384", (void*)bbCopyStream);
+	RT_SYM("%Eof%stream", (void*)bbEof);
+	RT_SYM("%ReadAvail%stream", (void*)bbReadAvail);
+	RT_SYM("%ReadByte%stream", (void*)bbReadByte);
+	RT_SYM("%ReadShort%stream", (void*)bbReadShort);
+	RT_SYM("%ReadInt%stream", (void*)bbReadInt);
+	RT_SYM("#ReadFloat%stream", (void*)bbReadFloat);
+	RT_SYM("$ReadString%stream", (void*)bbReadString);
+	RT_SYM("$ReadLine%stream", (void*)bbReadLine);
+	RT_SYM("WriteByte%stream%byte", (void*)bbWriteByte);
+	RT_SYM("WriteShort%stream%short", (void*)bbWriteShort);
+	RT_SYM("WriteInt%stream%int", (void*)bbWriteInt);
+	RT_SYM("WriteFloat%stream#float", (void*)bbWriteFloat);
+	RT_SYM("WriteString%stream$string", (void*)bbWriteString);
+	RT_SYM("WriteLine%stream$string", (void*)bbWriteLine);
+	RT_SYM("CopyStream%src_stream%dest_stream%buffer_size=16384", (void*)bbCopyStream);
 }

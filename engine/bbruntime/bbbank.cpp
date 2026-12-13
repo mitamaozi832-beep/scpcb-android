@@ -170,24 +170,24 @@ bool bank_destroy() {
 }
 
 void bank_link(void(*rtSym)(const char*, void*)) {
-	rtSym("%VerifyBank%bank", (void*)bbVerifyBank);
-	rtSym("%CreateBank%size=0", (void*)bbCreateBank);
-	rtSym("FreeBank%bank", (void*)bbFreeBank);
-	rtSym("%BankSize%bank", (void*)bbBankSize);
-	rtSym("ResizeBank%bank%size", (void*)bbResizeBank);
-	rtSym("CopyBank%src_bank%src_offset%dest_bank%dest_offset%count", (void*)bbCopyBank);
-	rtSym("%PeekByte%bank%offset", (void*)bbPeekByte);
-	rtSym("%PeekShort%bank%offset", (void*)bbPeekShort);
-	rtSym("%PeekInt%bank%offset", (void*)bbPeekInt);
-	rtSym("#PeekFloat%bank%offset", (void*)bbPeekFloat);
-	rtSym("$PeekString%bank%offset", (void*)bbPeekString);
-	rtSym("PokeByte%bank%offset%value", (void*)bbPokeByte);
-	rtSym("PokeShort%bank%offset%value", (void*)bbPokeShort);
-	rtSym("PokeInt%bank%offset%value", (void*)bbPokeInt);
-	rtSym("PokeFloat%bank%offset#value", (void*)bbPokeFloat);
-	rtSym("%PokeString%bank%offset$value", (void*)bbPokeString);
-	rtSym("%BankStringSize$str", (void*)bbBankStringSize);
-	rtSym("%ReadBytes%bank%file%offset%count", (void*)bbReadBytes);
-	rtSym("%WriteBytes%bank%file%offset%count", (void*)bbWriteBytes);
-	rtSym("%CallDLL$dll_name$func_name%in_bank=0%out_bank=0", (void*)bbCallDLL);
+	RT_SYM("%VerifyBank%bank", (void*)bbVerifyBank);
+	RT_SYM("%CreateBank%size=0", (void*)bbCreateBank);
+	RT_SYM("FreeBank%bank", (void*)bbFreeBank);
+	RT_SYM("%BankSize%bank", (void*)bbBankSize);
+	RT_SYM("ResizeBank%bank%size", (void*)bbResizeBank);
+	RT_SYM("CopyBank%src_bank%src_offset%dest_bank%dest_offset%count", (void*)bbCopyBank);
+	RT_SYM("%PeekByte%bank%offset", (void*)bbPeekByte);
+	RT_SYM("%PeekShort%bank%offset", (void*)bbPeekShort);
+	RT_SYM("%PeekInt%bank%offset", (void*)bbPeekInt);
+	RT_SYM("#PeekFloat%bank%offset", (void*)bbPeekFloat);
+	RT_SYM("$PeekString%bank%offset", (void*)bbPeekString);
+	RT_SYM("PokeByte%bank%offset%value", (void*)bbPokeByte);
+	RT_SYM("PokeShort%bank%offset%value", (void*)bbPokeShort);
+	RT_SYM("PokeInt%bank%offset%value", (void*)bbPokeInt);
+	RT_SYM("PokeFloat%bank%offset#value", (void*)bbPokeFloat);
+	RT_SYM("%PokeString%bank%offset$value", (void*)bbPokeString);
+	RT_SYM("%BankStringSize$str", (void*)bbBankStringSize);
+	RT_SYM("%ReadBytes%bank%file%offset%count", (void*)bbReadBytes);
+	RT_SYM("%WriteBytes%bank%file%offset%count", (void*)bbWriteBytes);
+	RT_SYM("%CallDLL$dll_name$func_name%in_bank=0%out_bank=0", (void*)bbCallDLL);
 }

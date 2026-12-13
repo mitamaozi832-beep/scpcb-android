@@ -1439,156 +1439,156 @@ void graphics_link(void (*rtSym)(const char* sym, void* pc))
 {
 
     //gfx driver info
-    rtSym("%CountGfxDrivers", (void*)bbCountGfxDrivers);
-    rtSym("$GfxDriverName%driver", (void*)bbGfxDriverName);
-    rtSym("SetGfxDriver%driver", (void*)bbSetGfxDriver);
+    RT_SYM("%CountGfxDrivers", (void*)bbCountGfxDrivers);
+    RT_SYM("$GfxDriverName%driver", (void*)bbGfxDriverName);
+    RT_SYM("SetGfxDriver%driver", (void*)bbSetGfxDriver);
 
     //gfx mode info
-    rtSym("%CountGfxModes", (void*)bbCountGfxModes);
-    rtSym("%GfxModeExists%width%height%depth", (void*)bbGfxModeExists);
+    RT_SYM("%CountGfxModes", (void*)bbCountGfxModes);
+    RT_SYM("%GfxModeExists%width%height%depth", (void*)bbGfxModeExists);
 
-    rtSym("%GfxModeWidth%mode", (void*)bbGfxModeWidth);
-    rtSym("%GfxModeHeight%mode", (void*)bbGfxModeHeight);
-    rtSym("%GfxModeDepth%mode", (void*)bbGfxModeDepth);
-    rtSym("%AvailVidMem", (void*)bbAvailVidMem);
-    rtSym("%TotalVidMem", (void*)bbTotalVidMem);
+    RT_SYM("%GfxModeWidth%mode", (void*)bbGfxModeWidth);
+    RT_SYM("%GfxModeHeight%mode", (void*)bbGfxModeHeight);
+    RT_SYM("%GfxModeDepth%mode", (void*)bbGfxModeDepth);
+    RT_SYM("%AvailVidMem", (void*)bbAvailVidMem);
+    RT_SYM("%TotalVidMem", (void*)bbTotalVidMem);
 
-    rtSym("#DPIScaleX", (void*)bbDPIScaleX);
-    rtSym("#DPIScaleY", (void*)bbDPIScaleY);
+    RT_SYM("#DPIScaleX", (void*)bbDPIScaleX);
+    RT_SYM("#DPIScaleY", (void*)bbDPIScaleY);
 
-    rtSym("%GfxDriver3D%driver", (void*)bbGfxDriver3D);
-    rtSym("%CountGfxModes3D", (void*)bbCountGfxModes3D);
-    rtSym("%GfxMode3DExists%width%height%depth", (void*)bbGfxMode3DExists);
-    rtSym("%GfxMode3D%mode", (void*)bbGfxMode3D);
-    rtSym("%Windowed3D", (void*)bbWindowed3D);
+    RT_SYM("%GfxDriver3D%driver", (void*)bbGfxDriver3D);
+    RT_SYM("%CountGfxModes3D", (void*)bbCountGfxModes3D);
+    RT_SYM("%GfxMode3DExists%width%height%depth", (void*)bbGfxMode3DExists);
+    RT_SYM("%GfxMode3D%mode", (void*)bbGfxMode3D);
+    RT_SYM("%Windowed3D", (void*)bbWindowed3D);
 
     //display mode
-    rtSym("Graphics%width%height%depth=0%mode=0", (void*)bbGraphics);
-    rtSym("Graphics3D%width%height%depth=0%mode=0", (void*)bbGraphics3D);
-    rtSym("EndGraphics", (void*)bbEndGraphics);
-    rtSym("%GraphicsLost", (void*)bbGraphicsLost);
-    rtSym("%InFocus", (void*)bbInFocus);
+    RT_SYM("Graphics%width%height%depth=0%mode=0", (void*)bbGraphics);
+    RT_SYM("Graphics3D%width%height%depth=0%mode=0", (void*)bbGraphics3D);
+    RT_SYM("EndGraphics", (void*)bbEndGraphics);
+    RT_SYM("%GraphicsLost", (void*)bbGraphicsLost);
+    RT_SYM("%InFocus", (void*)bbInFocus);
 
-    rtSym("SetGamma%src_red%src_green%src_blue#dest_red#dest_green#dest_blue", (void*)bbSetGamma);
-    rtSym("UpdateGamma%calibrate=0", (void*)bbUpdateGamma);
-    rtSym("#GammaRed%red", (void*)bbGammaRed);
-    rtSym("#GammaGreen%green", (void*)bbGammaGreen);
-    rtSym("#GammaBlue%blue", (void*)bbGammaBlue);
+    RT_SYM("SetGamma%src_red%src_green%src_blue#dest_red#dest_green#dest_blue", (void*)bbSetGamma);
+    RT_SYM("UpdateGamma%calibrate=0", (void*)bbUpdateGamma);
+    RT_SYM("#GammaRed%red", (void*)bbGammaRed);
+    RT_SYM("#GammaGreen%green", (void*)bbGammaGreen);
+    RT_SYM("#GammaBlue%blue", (void*)bbGammaBlue);
 
-    rtSym("%FrontBuffer", (void*)bbFrontBuffer);
-    rtSym("%BackBuffer", (void*)bbBackBuffer);
-    rtSym("%ScanLine", (void*)bbScanLine);
-    rtSym("VWait%frames=1", (void*)bbVWait);
-    rtSym("Flip%vwait=1", (void*)bbFlip);
-    rtSym("%GraphicsWidth", (void*)bbGraphicsWidth);
-    rtSym("%GraphicsHeight", (void*)bbGraphicsHeight);
-    rtSym("%GraphicsDepth", (void*)bbGraphicsDepth);
+    RT_SYM("%FrontBuffer", (void*)bbFrontBuffer);
+    RT_SYM("%BackBuffer", (void*)bbBackBuffer);
+    RT_SYM("%ScanLine", (void*)bbScanLine);
+    RT_SYM("VWait%frames=1", (void*)bbVWait);
+    RT_SYM("Flip%vwait=1", (void*)bbFlip);
+    RT_SYM("%GraphicsWidth", (void*)bbGraphicsWidth);
+    RT_SYM("%GraphicsHeight", (void*)bbGraphicsHeight);
+    RT_SYM("%GraphicsDepth", (void*)bbGraphicsDepth);
 
     //buffer management
-    rtSym("SetBuffer%buffer", (void*)bbSetBuffer);
-    rtSym("%GraphicsBuffer", (void*)bbGraphicsBuffer);
-    rtSym("%LoadBuffer%buffer$bmpfile", (void*)bbLoadBuffer);
-    rtSym("%SaveBuffer%buffer$bmpfile", (void*)bbSaveBuffer);
-    rtSym("BufferDirty%buffer", (void*)bbBufferDirty);
+    RT_SYM("SetBuffer%buffer", (void*)bbSetBuffer);
+    RT_SYM("%GraphicsBuffer", (void*)bbGraphicsBuffer);
+    RT_SYM("%LoadBuffer%buffer$bmpfile", (void*)bbLoadBuffer);
+    RT_SYM("%SaveBuffer%buffer$bmpfile", (void*)bbSaveBuffer);
+    RT_SYM("BufferDirty%buffer", (void*)bbBufferDirty);
 
     //fast pixel reads/write
-    rtSym("LockBuffer%buffer=0", (void*)bbLockBuffer);
-    rtSym("UnlockBuffer%buffer=0", (void*)bbUnlockBuffer);
-    rtSym("%ReadPixel%x%y%buffer=0", (void*)bbReadPixel);
-    rtSym("WritePixel%x%y%argb%buffer=0", (void*)bbWritePixel);
-    rtSym("%ReadPixelFast%x%y%buffer=0", (void*)bbReadPixelFast);
-    rtSym("WritePixelFast%x%y%argb%buffer=0", (void*)bbWritePixelFast);
-    rtSym("CopyPixel%src_x%src_y%src_buffer%dest_x%dest_y%dest_buffer=0", (void*)bbCopyPixel);
-    rtSym("CopyPixelFast%src_x%src_y%src_buffer%dest_x%dest_y%dest_buffer=0", (void*)bbCopyPixelFast);
+    RT_SYM("LockBuffer%buffer=0", (void*)bbLockBuffer);
+    RT_SYM("UnlockBuffer%buffer=0", (void*)bbUnlockBuffer);
+    RT_SYM("%ReadPixel%x%y%buffer=0", (void*)bbReadPixel);
+    RT_SYM("WritePixel%x%y%argb%buffer=0", (void*)bbWritePixel);
+    RT_SYM("%ReadPixelFast%x%y%buffer=0", (void*)bbReadPixelFast);
+    RT_SYM("WritePixelFast%x%y%argb%buffer=0", (void*)bbWritePixelFast);
+    RT_SYM("CopyPixel%src_x%src_y%src_buffer%dest_x%dest_y%dest_buffer=0", (void*)bbCopyPixel);
+    RT_SYM("CopyPixelFast%src_x%src_y%src_buffer%dest_x%dest_y%dest_buffer=0", (void*)bbCopyPixelFast);
 
     //rendering
-    rtSym("Origin%x%y", (void*)bbOrigin);
-    rtSym("Viewport%x%y%width%height", (void*)bbViewport);
-    rtSym("Color%red%green%blue", (void*)bbColor);
-    rtSym("GetColor%x%y", (void*)bbGetColor);
-    rtSym("%ColorRed", (void*)bbColorRed);
-    rtSym("%ColorGreen", (void*)bbColorGreen);
-    rtSym("%ColorBlue", (void*)bbColorBlue);
-    rtSym("ClsColor%red%green%blue", (void*)bbClsColor);
-    rtSym("SetFont%font", (void*)bbSetFont);
-    rtSym("Cls", (void*)bbCls);
-    rtSym("Plot%x%y", (void*)bbPlot);
-    rtSym("Rect%x%y%width%height%solid=1", (void*)bbRect);
-    rtSym("Oval%x%y%width%height%solid=1", (void*)bbOval);
-    rtSym("Line%x1%y1%x2%y2", (void*)bbLine);
-    rtSym("Text%x%y$text%xPos=0%yPos=0", (void*)bbText);
-    rtSym("$ConvertToANSI$str", (void*)bbConvertToANSI);
-    rtSym("$ConvertToUTF8$str", (void*)bbConvertToUTF8);
-    rtSym("CopyRect%source_x%source_y%width%height%dest_x%dest_y%src_buffer=0%dest_buffer=0", (void*)bbCopyRect);
-    rtSym("CopyRectStretch%source_x%source_y%width%height%dest_x%dest_y%dest_w%dest_h%src_buffer=0%dest_buffer=0", (void*)bbCopyRectStretch);
+    RT_SYM("Origin%x%y", (void*)bbOrigin);
+    RT_SYM("Viewport%x%y%width%height", (void*)bbViewport);
+    RT_SYM("Color%red%green%blue", (void*)bbColor);
+    RT_SYM("GetColor%x%y", (void*)bbGetColor);
+    RT_SYM("%ColorRed", (void*)bbColorRed);
+    RT_SYM("%ColorGreen", (void*)bbColorGreen);
+    RT_SYM("%ColorBlue", (void*)bbColorBlue);
+    RT_SYM("ClsColor%red%green%blue", (void*)bbClsColor);
+    RT_SYM("SetFont%font", (void*)bbSetFont);
+    RT_SYM("Cls", (void*)bbCls);
+    RT_SYM("Plot%x%y", (void*)bbPlot);
+    RT_SYM("Rect%x%y%width%height%solid=1", (void*)bbRect);
+    RT_SYM("Oval%x%y%width%height%solid=1", (void*)bbOval);
+    RT_SYM("Line%x1%y1%x2%y2", (void*)bbLine);
+    RT_SYM("Text%x%y$text%xPos=0%yPos=0", (void*)bbText);
+    RT_SYM("$ConvertToANSI$str", (void*)bbConvertToANSI);
+    RT_SYM("$ConvertToUTF8$str", (void*)bbConvertToUTF8);
+    RT_SYM("CopyRect%source_x%source_y%width%height%dest_x%dest_y%src_buffer=0%dest_buffer=0", (void*)bbCopyRect);
+    RT_SYM("CopyRectStretch%source_x%source_y%width%height%dest_x%dest_y%dest_w%dest_h%src_buffer=0%dest_buffer=0", (void*)bbCopyRectStretch);
 
 
     //fonts
-    rtSym("%LoadFont$fontname%height=12%bold=0%italic=0%underlined=0", (void*)bbLoadFont);
-    rtSym("%CurrentFont", (void*)bbGetFont);
-    rtSym("FreeFont%font", (void*)bbFreeFont);
-    rtSym("%FontWidth", (void*)bbFontWidth);
-    rtSym("%FontHeight", (void*)bbFontHeight);
-    rtSym("%StringWidth$string", (void*)bbStringWidth);
-    rtSym("%StringHeight$string", (void*)bbStringHeight);
-    rtSym("$FontPath$facename", (void*)bbFontPath);
+    RT_SYM("%LoadFont$fontname%height=12%bold=0%italic=0%underlined=0", (void*)bbLoadFont);
+    RT_SYM("%CurrentFont", (void*)bbGetFont);
+    RT_SYM("FreeFont%font", (void*)bbFreeFont);
+    RT_SYM("%FontWidth", (void*)bbFontWidth);
+    RT_SYM("%FontHeight", (void*)bbFontHeight);
+    RT_SYM("%StringWidth$string", (void*)bbStringWidth);
+    RT_SYM("%StringHeight$string", (void*)bbStringHeight);
+    RT_SYM("$FontPath$facename", (void*)bbFontPath);
 
     //movies
-    rtSym("%OpenMovie$file", (void*)bbOpenMovie);
-    rtSym("%DrawMovie%movie%x=0%y=0%w=-1%h=-1", (void*)bbDrawMovie);
-    rtSym("%MovieWidth%movie", (void*)bbMovieWidth);
-    rtSym("%MovieHeight%movie", (void*)bbMovieHeight);
-    rtSym("%MoviePlaying%movie", (void*)bbMoviePlaying);
-    rtSym("CloseMovie%movie", (void*)bbCloseMovie);
+    RT_SYM("%OpenMovie$file", (void*)bbOpenMovie);
+    RT_SYM("%DrawMovie%movie%x=0%y=0%w=-1%h=-1", (void*)bbDrawMovie);
+    RT_SYM("%MovieWidth%movie", (void*)bbMovieWidth);
+    RT_SYM("%MovieHeight%movie", (void*)bbMovieHeight);
+    RT_SYM("%MoviePlaying%movie", (void*)bbMoviePlaying);
+    RT_SYM("CloseMovie%movie", (void*)bbCloseMovie);
 
-    rtSym("%LoadImage$bmpfile", (void*)bbLoadImage);
-    rtSym("%LoadAnimImage$bmpfile%cellwidth%cellheight%first%count", (void*)bbLoadAnimImage);
-    rtSym("%CopyImage%image", (void*)bbCopyImage);
-    rtSym("%CreateImage%width%height%frames=1", (void*)bbCreateImage);
-    rtSym("FreeImage%image", (void*)bbFreeImage);
-    rtSym("%SaveImage%image$bmpfile%frame=0", (void*)bbSaveImage);
+    RT_SYM("%LoadImage$bmpfile", (void*)bbLoadImage);
+    RT_SYM("%LoadAnimImage$bmpfile%cellwidth%cellheight%first%count", (void*)bbLoadAnimImage);
+    RT_SYM("%CopyImage%image", (void*)bbCopyImage);
+    RT_SYM("%CreateImage%width%height%frames=1", (void*)bbCreateImage);
+    RT_SYM("FreeImage%image", (void*)bbFreeImage);
+    RT_SYM("%SaveImage%image$bmpfile%frame=0", (void*)bbSaveImage);
 
-    rtSym("GrabImage%image%x%y%frame=0", (void*)bbGrabImage);
-    rtSym("%ImageBuffer%image%frame=0", (void*)bbImageBuffer);
-    rtSym("DrawImage%image%x%y%frame=0", (void*)bbDrawImage);
-    rtSym("DrawBlock%image%x%y%frame=0", (void*)bbDrawBlock);
-    rtSym("DrawImageStretch%image%x%y%w%h%frame=0", (void*)bbDrawImageStretch);
-    rtSym("DrawBlockStretch%image%x%y%w%h%frame=0", (void*)bbDrawBlockStretch);
-    rtSym("TileImage%image%x=0%y=0%frame=0", (void*)bbTileImage);
-    rtSym("TileBlock%image%x=0%y=0%frame=0", (void*)bbTileBlock);
-    rtSym("DrawImageRect%image%x%y%rect_x%rect_y%rect_width%rect_height%frame=0", (void*)bbDrawImageRect);
-    rtSym("DrawBlockRect%image%x%y%rect_x%rect_y%rect_width%rect_height%frame=0", (void*)bbDrawBlockRect);
-    rtSym("MaskImage%image%red%green%blue", (void*)bbMaskImage);
-    rtSym("HandleImage%image%x%y", (void*)bbHandleImage);
-    rtSym("MidHandle%image", (void*)bbMidHandle);
-    rtSym("AutoMidHandle%enable", (void*)bbAutoMidHandle);
-    rtSym("%ImageWidth%image", (void*)bbImageWidth);
-    rtSym("%ImageHeight%image", (void*)bbImageHeight);
-    rtSym("%ImageXHandle%image", (void*)bbImageXHandle);
-    rtSym("%ImageYHandle%image", (void*)bbImageYHandle);
+    RT_SYM("GrabImage%image%x%y%frame=0", (void*)bbGrabImage);
+    RT_SYM("%ImageBuffer%image%frame=0", (void*)bbImageBuffer);
+    RT_SYM("DrawImage%image%x%y%frame=0", (void*)bbDrawImage);
+    RT_SYM("DrawBlock%image%x%y%frame=0", (void*)bbDrawBlock);
+    RT_SYM("DrawImageStretch%image%x%y%w%h%frame=0", (void*)bbDrawImageStretch);
+    RT_SYM("DrawBlockStretch%image%x%y%w%h%frame=0", (void*)bbDrawBlockStretch);
+    RT_SYM("TileImage%image%x=0%y=0%frame=0", (void*)bbTileImage);
+    RT_SYM("TileBlock%image%x=0%y=0%frame=0", (void*)bbTileBlock);
+    RT_SYM("DrawImageRect%image%x%y%rect_x%rect_y%rect_width%rect_height%frame=0", (void*)bbDrawImageRect);
+    RT_SYM("DrawBlockRect%image%x%y%rect_x%rect_y%rect_width%rect_height%frame=0", (void*)bbDrawBlockRect);
+    RT_SYM("MaskImage%image%red%green%blue", (void*)bbMaskImage);
+    RT_SYM("HandleImage%image%x%y", (void*)bbHandleImage);
+    RT_SYM("MidHandle%image", (void*)bbMidHandle);
+    RT_SYM("AutoMidHandle%enable", (void*)bbAutoMidHandle);
+    RT_SYM("%ImageWidth%image", (void*)bbImageWidth);
+    RT_SYM("%ImageHeight%image", (void*)bbImageHeight);
+    RT_SYM("%ImageXHandle%image", (void*)bbImageXHandle);
+    RT_SYM("%ImageYHandle%image", (void*)bbImageYHandle);
 
-    rtSym("ScaleImage%image#xscale#yscale", (void*)bbScaleImage);
-    rtSym("ResizeImage%image#width#height", (void*)bbResizeImage);
-    rtSym("RotateImage%image#angle", (void*)bbRotateImage);
-    rtSym("TFormImage%image#a#b#c#d", (void*)bbTFormImage);
-    rtSym("TFormFilter%enable", (void*)bbTFormFilter);
+    RT_SYM("ScaleImage%image#xscale#yscale", (void*)bbScaleImage);
+    RT_SYM("ResizeImage%image#width#height", (void*)bbResizeImage);
+    RT_SYM("RotateImage%image#angle", (void*)bbRotateImage);
+    RT_SYM("TFormImage%image#a#b#c#d", (void*)bbTFormImage);
+    RT_SYM("TFormFilter%enable", (void*)bbTFormFilter);
 
-    rtSym("%ImagesOverlap%image1%x1%y1%image2%x2%y2", (void*)bbImagesOverlap);
-    rtSym("%ImagesCollide%image1%x1%y1%frame1%image2%x2%y2%frame2", (void*)bbImagesCollide);
-    rtSym("%RectsOverlap%x1%y1%width1%height1%x2%y2%width2%height2", (void*)bbRectsOverlap);
-    rtSym("%ImageRectOverlap%image%x%y%rect_x%rect_y%rect_width%rect_height", (void*)bbImageRectOverlap);
-    rtSym("%ImageRectCollide%image%x%y%frame%rect_x%rect_y%rect_width%rect_height", (void*)bbImageRectCollide);
+    RT_SYM("%ImagesOverlap%image1%x1%y1%image2%x2%y2", (void*)bbImagesOverlap);
+    RT_SYM("%ImagesCollide%image1%x1%y1%frame1%image2%x2%y2%frame2", (void*)bbImagesCollide);
+    RT_SYM("%RectsOverlap%x1%y1%width1%height1%x2%y2%width2%height2", (void*)bbRectsOverlap);
+    RT_SYM("%ImageRectOverlap%image%x%y%rect_x%rect_y%rect_width%rect_height", (void*)bbImageRectOverlap);
+    RT_SYM("%ImageRectCollide%image%x%y%frame%rect_x%rect_y%rect_width%rect_height", (void*)bbImageRectCollide);
 
-    rtSym("Write$string", (void*)bbWrite);
-    rtSym("Print$string=\"\"", (void*)bbPrint);
-    rtSym("$Input$prompt=\"\"", (void*)bbInput);
-    rtSym("Locate%x%y", (void*)bbLocate);
+    RT_SYM("Write$string", (void*)bbWrite);
+    RT_SYM("Print$string=\"\"", (void*)bbPrint);
+    RT_SYM("$Input$prompt=\"\"", (void*)bbInput);
+    RT_SYM("Locate%x%y", (void*)bbLocate);
 
-    rtSym("ShowPointer", (void*)bbShowPointer);
-    rtSym("HidePointer", (void*)bbHidePointer);
+    RT_SYM("ShowPointer", (void*)bbShowPointer);
+    RT_SYM("HidePointer", (void*)bbHidePointer);
 
-    rtSym("%DesktopWidth", (void*)bbDesktopWidth);
-    rtSym("%DesktopHeight", (void*)bbDesktopHeight);
+    RT_SYM("%DesktopWidth", (void*)bbDesktopWidth);
+    RT_SYM("%DesktopHeight", (void*)bbDesktopHeight);
 }
 
 extern "C" {

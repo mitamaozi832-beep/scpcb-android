@@ -65,27 +65,27 @@ bool math_destroy() {
 }
 
 void math_link(void (*rtSym)(const char* sym, void* pc)) {
-	rtSym("#Sin#degrees", (void*)bbSin);
-	rtSym("#Cos#degrees", (void*)bbCos);
-	rtSym("#Tan#degrees", (void*)bbTan);
-	rtSym("#ASin#float", (void*)bbASin);
-	rtSym("#ACos#float", (void*)bbACos);
-	rtSym("#ATan#float", (void*)bbATan);
-	rtSym("#ATan2#floata#floatb", (void*)bbATan2);
-	rtSym("#Sqr#float", (void*)bbSqr);
-	rtSym("#Floor#float", (void*)bbFloor);
-	rtSym("#Ceil#float", (void*)bbCeil);
-	rtSym("#Exp#float", (void*)bbExp);
-	rtSym("#Log#float", (void*)bbLog);
-	rtSym("#Log10#float", (void*)bbLog10);
-	rtSym("#Min#n#m", (void*)bbMin);
-	rtSym("#Max#n#m", (void*)bbMax);
-	rtSym("#Clamp#v#lo#hi", (void*)bbClamp);
-	rtSym("%IsNaN#n", (void*)bbIsNaN);
-	rtSym("#Rnd#from#to=0", (void*)bbRnd);
-	rtSym("%Rand%from%to=1", (void*)bbRand);
-	rtSym("SeedRnd%seed", (void*)bbSeedRnd);
-	rtSym("SetRndSeed%seed", (void*)bbSeedRnd);
-	rtSym("%RndSeed", (void*)bbRndSeed);
-	rtSym("%GetRndSeed", (void*)bbRndSeed);
+	RT_SYM("#Sin#degrees", (void*)bbSin);
+	RT_SYM("#Cos#degrees", (void*)bbCos);
+	RT_SYM("#Tan#degrees", (void*)bbTan);
+	RT_SYM("#ASin#float", (void*)bbASin);
+	RT_SYM("#ACos#float", (void*)bbACos);
+	RT_SYM("#ATan#float", (void*)bbATan);
+	RT_SYM("#ATan2#floata#floatb", (void*)bbATan2);
+	RT_SYM("#Sqr#float", (void*)bbSqr);
+	RT_SYM("#Floor#float", (void*)bbFloor);
+	RT_SYM("#Ceil#float", (void*)bbCeil);
+	RT_SYM("#Exp#float", (void*)bbExp);
+	RT_SYM("#Log#float", (void*)bbLog);
+	RT_SYM("#Log10#float", (void*)bbLog10);
+	RT_SYM("#Min#n#m", (void*)bbMin);
+	RT_SYM("#Max#n#m", (void*)bbMax);
+	RT_SYM("#Clamp#v#lo#hi", (void*)bbClamp);
+	RT_SYM("%IsNaN#n", (void*)bbIsNaN);
+	RT_SYM("#Rnd#from#to=0", (void*)bbRnd);
+	RT_SYM("%Rand%from%to=1", (void*)bbRand);
+	RT_SYM("SeedRnd%seed", (void*)bbSeedRnd);
+	RT_SYM("SetRndSeed%seed", (void*)bbSeedRnd);
+	RT_SYM("%RndSeed", (void*)bbRndSeed);
+	RT_SYM("%GetRndSeed", (void*)bbRndSeed);
 }

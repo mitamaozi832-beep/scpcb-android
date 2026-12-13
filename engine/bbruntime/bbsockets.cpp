@@ -512,33 +512,33 @@ int bbDownloadFile(BBStr* url, BBStr* file) {
 }
 
 void sockets_link(void(*rtSym)(const char*, void*)) {
-	rtSym("$DottedIP%IP", (void*)bbDottedIP);
-	rtSym("%CountHostIPs$host_name", (void*)bbCountHostIPs);
-	rtSym("%HostIP%host_index", (void*)bbHostIP);
+	RT_SYM("$DottedIP%IP", (void*)bbDottedIP);
+	RT_SYM("%CountHostIPs$host_name", (void*)bbCountHostIPs);
+	RT_SYM("%HostIP%host_index", (void*)bbHostIP);
 
-	rtSym("%CreateUDPStream%port=0", (void*)bbCreateUDPStream);
-	rtSym("CloseUDPStream%udp_stream", (void*)bbCloseUDPStream);
-	rtSym("SendUDPMsg%udp_stream%dest_ip%dest_port=0", (void*)bbSendUDPMsg);
-	rtSym("%RecvUDPMsg%udp_stream", (void*)bbRecvUDPMsg);
-	rtSym("%UDPStreamIP%udp_stream", (void*)bbUDPStreamIP);
-	rtSym("%UDPStreamPort%udp_stream", (void*)bbUDPStreamPort);
-	rtSym("%UDPMsgIP%udp_stream", (void*)bbUDPMsgIP);
-	rtSym("%UDPMsgPort%udp_stream", (void*)bbUDPMsgPort);
-	rtSym("UDPTimeouts%recv_timeout", (void*)bbUDPTimeouts);
+	RT_SYM("%CreateUDPStream%port=0", (void*)bbCreateUDPStream);
+	RT_SYM("CloseUDPStream%udp_stream", (void*)bbCloseUDPStream);
+	RT_SYM("SendUDPMsg%udp_stream%dest_ip%dest_port=0", (void*)bbSendUDPMsg);
+	RT_SYM("%RecvUDPMsg%udp_stream", (void*)bbRecvUDPMsg);
+	RT_SYM("%UDPStreamIP%udp_stream", (void*)bbUDPStreamIP);
+	RT_SYM("%UDPStreamPort%udp_stream", (void*)bbUDPStreamPort);
+	RT_SYM("%UDPMsgIP%udp_stream", (void*)bbUDPMsgIP);
+	RT_SYM("%UDPMsgPort%udp_stream", (void*)bbUDPMsgPort);
+	RT_SYM("UDPTimeouts%recv_timeout", (void*)bbUDPTimeouts);
 
-	rtSym("%OpenTCPStream$server%server_port%local_port=0", (void*)bbOpenTCPStream);
-	rtSym("CloseTCPStream%tcp_stream", (void*)bbCloseTCPStream);
-	rtSym("%CreateTCPServer%port", (void*)bbCreateTCPServer);
-	rtSym("CloseTCPServer%tcp_server", (void*)bbCloseTCPServer);
-	rtSym("%AcceptTCPStream%tcp_server", (void*)bbAcceptTCPStream);
-	rtSym("%TCPStreamIP%tcp_stream", (void*)bbTCPStreamIP);
-	rtSym("%TCPStreamPort%tcp_stream", (void*)bbTCPStreamPort);
-	rtSym("TCPTimeouts%read_millis%accept_millis", (void*)bbTCPTimeouts);
+	RT_SYM("%OpenTCPStream$server%server_port%local_port=0", (void*)bbOpenTCPStream);
+	RT_SYM("CloseTCPStream%tcp_stream", (void*)bbCloseTCPStream);
+	RT_SYM("%CreateTCPServer%port", (void*)bbCreateTCPServer);
+	RT_SYM("CloseTCPServer%tcp_server", (void*)bbCloseTCPServer);
+	RT_SYM("%AcceptTCPStream%tcp_server", (void*)bbAcceptTCPStream);
+	RT_SYM("%TCPStreamIP%tcp_stream", (void*)bbTCPStreamIP);
+	RT_SYM("%TCPStreamPort%tcp_stream", (void*)bbTCPStreamPort);
+	RT_SYM("TCPTimeouts%read_millis%accept_millis", (void*)bbTCPTimeouts);
 
-	rtSym("$GetDomainTXT$domain", (void*)bbGetDomainTXT);
-	rtSym("$ParseDomainTXT$txt$name", (void*)bbParseDomainTXT);
+	RT_SYM("$GetDomainTXT$domain", (void*)bbGetDomainTXT);
+	RT_SYM("$ParseDomainTXT$txt$name", (void*)bbParseDomainTXT);
 
-	rtSym("%DownloadFile$url$file", (void*)bbDownloadFile);
+	RT_SYM("%DownloadFile$url$file", (void*)bbDownloadFile);
 }
 #else
 #include "std.h"
@@ -570,28 +570,28 @@ BBStr* bbParseDomainTXT(BBStr* t,BBStr* n){ return new BBStr(""); }
 BBStr* bbGetDomainTXT(BBStr* d){ return new BBStr(""); }
 int bbDownloadFile(BBStr* u,BBStr* f){ return 0; }
 void sockets_link(void(*rtSym)(const char*,void*)){
-	rtSym("$DottedIP%IP",(void*)bbDottedIP);
-	rtSym("%CountHostIPs$host_name",(void*)bbCountHostIPs);
-	rtSym("%HostIP%host_index",(void*)bbHostIP);
-	rtSym("%CreateUDPStream%port=0",(void*)bbCreateUDPStream);
-	rtSym("CloseUDPStream%udp_stream",(void*)bbCloseUDPStream);
-	rtSym("SendUDPMsg%udp_stream%dest_ip%dest_port=0",(void*)bbSendUDPMsg);
-	rtSym("%RecvUDPMsg%udp_stream",(void*)bbRecvUDPMsg);
-	rtSym("%UDPStreamIP%udp_stream",(void*)bbUDPStreamIP);
-	rtSym("%UDPStreamPort%udp_stream",(void*)bbUDPStreamPort);
-	rtSym("%UDPMsgIP%udp_stream",(void*)bbUDPMsgIP);
-	rtSym("%UDPMsgPort%udp_stream",(void*)bbUDPMsgPort);
-	rtSym("UDPTimeouts%recv_timeout",(void*)bbUDPTimeouts);
-	rtSym("%OpenTCPStream$server%server_port%local_port=0",(void*)bbOpenTCPStream);
-	rtSym("CloseTCPStream%tcp_stream",(void*)bbCloseTCPStream);
-	rtSym("%CreateTCPServer%port",(void*)bbCreateTCPServer);
-	rtSym("CloseTCPServer%tcp_server",(void*)bbCloseTCPServer);
-	rtSym("%AcceptTCPStream%tcp_server",(void*)bbAcceptTCPStream);
-	rtSym("%TCPStreamIP%tcp_stream",(void*)bbTCPStreamIP);
-	rtSym("%TCPStreamPort%tcp_stream",(void*)bbTCPStreamPort);
-	rtSym("TCPTimeouts%read_millis%accept_millis",(void*)bbTCPTimeouts);
-	rtSym("$GetDomainTXT$domain",(void*)bbGetDomainTXT);
-	rtSym("$ParseDomainTXT$txt$name",(void*)bbParseDomainTXT);
-	rtSym("%DownloadFile$url$file",(void*)bbDownloadFile);
+	RT_SYM("$DottedIP%IP",(void*)bbDottedIP);
+	RT_SYM("%CountHostIPs$host_name",(void*)bbCountHostIPs);
+	RT_SYM("%HostIP%host_index",(void*)bbHostIP);
+	RT_SYM("%CreateUDPStream%port=0",(void*)bbCreateUDPStream);
+	RT_SYM("CloseUDPStream%udp_stream",(void*)bbCloseUDPStream);
+	RT_SYM("SendUDPMsg%udp_stream%dest_ip%dest_port=0",(void*)bbSendUDPMsg);
+	RT_SYM("%RecvUDPMsg%udp_stream",(void*)bbRecvUDPMsg);
+	RT_SYM("%UDPStreamIP%udp_stream",(void*)bbUDPStreamIP);
+	RT_SYM("%UDPStreamPort%udp_stream",(void*)bbUDPStreamPort);
+	RT_SYM("%UDPMsgIP%udp_stream",(void*)bbUDPMsgIP);
+	RT_SYM("%UDPMsgPort%udp_stream",(void*)bbUDPMsgPort);
+	RT_SYM("UDPTimeouts%recv_timeout",(void*)bbUDPTimeouts);
+	RT_SYM("%OpenTCPStream$server%server_port%local_port=0",(void*)bbOpenTCPStream);
+	RT_SYM("CloseTCPStream%tcp_stream",(void*)bbCloseTCPStream);
+	RT_SYM("%CreateTCPServer%port",(void*)bbCreateTCPServer);
+	RT_SYM("CloseTCPServer%tcp_server",(void*)bbCloseTCPServer);
+	RT_SYM("%AcceptTCPStream%tcp_server",(void*)bbAcceptTCPStream);
+	RT_SYM("%TCPStreamIP%tcp_stream",(void*)bbTCPStreamIP);
+	RT_SYM("%TCPStreamPort%tcp_stream",(void*)bbTCPStreamPort);
+	RT_SYM("TCPTimeouts%read_millis%accept_millis",(void*)bbTCPTimeouts);
+	RT_SYM("$GetDomainTXT$domain",(void*)bbGetDomainTXT);
+	RT_SYM("$ParseDomainTXT$txt$name",(void*)bbParseDomainTXT);
+	RT_SYM("%DownloadFile$url$file",(void*)bbDownloadFile);
 }
 #endif

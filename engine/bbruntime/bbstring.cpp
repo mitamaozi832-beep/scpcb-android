@@ -162,25 +162,25 @@ bool string_destroy() {
 }
 
 void string_link(void(*rtSym)(const char*, void*)) {
-	rtSym("$String$string%repeat", (void*)bbString);
-	rtSym("$Left$string%count", (void*)bbLeft);
-	rtSym("$Right$string%count", (void*)bbRight);
-	rtSym("$Replace$string$from$to", (void*)bbReplace);
-	rtSym("%Instr$string$find%from=1", (void*)bbInstr);
-	rtSym("$Substr$string%start%length", (void*)bbSubstr);
-	rtSym("$Mid$string%start%count=-1", (void*)bbMid);
-	rtSym("$Upper$string", (void*)bbUpper);
-	rtSym("$Lower$string", (void*)bbLower);
-	rtSym("$Trim$string", (void*)bbTrim);
-	rtSym("$LSet$string%size", (void*)bbLSet);
-	rtSym("$RSet$string%size", (void*)bbRSet);
-	rtSym("$Chr%ascii", (void*)bbChr);
-	rtSym("%Asc$string", (void*)bbAsc);
-	rtSym("%Len$string", (void*)bbLen);
-	rtSym("$Hex%value", (void*)bbHex);
-	rtSym("$Bin%value", (void*)bbBin);
-	rtSym("$HighPrecisionFloatString#value", (void*)bbHighPrecisionFloatString);
-	rtSym("%IsValidUTF8String$str", (void*)bbIsValidUTF8String);
-	rtSym("$CurrentDate", (void*)bbCurrentDate);
-	rtSym("$CurrentTime", (void*)bbCurrentTime);
+	RT_SYM("$String$string%repeat", (void*)bbString);
+	RT_SYM("$Left$string%count", (void*)bbLeft);
+	RT_SYM("$Right$string%count", (void*)bbRight);
+	RT_SYM("$Replace$string$from$to", (void*)bbReplace);
+	RT_SYM("%Instr$string$find%from=1", (void*)bbInstr);
+	RT_SYM("$Substr$string%start%length", (void*)bbSubstr);
+	RT_SYM("$Mid$string%start%count=-1", (void*)bbMid);
+	RT_SYM("$Upper$string", (void*)bbUpper);
+	RT_SYM("$Lower$string", (void*)bbLower);
+	RT_SYM("$Trim$string", (void*)bbTrim);
+	RT_SYM("$LSet$string%size", (void*)bbLSet);
+	RT_SYM("$RSet$string%size", (void*)bbRSet);
+	RT_SYM("$Chr%ascii", (void*)bbChr);
+	RT_SYM("%Asc$string", (void*)bbAsc);
+	RT_SYM("%Len$string", (void*)bbLen);
+	RT_SYM("$Hex%value", (void*)bbHex);
+	RT_SYM("$Bin%value", (void*)bbBin);
+	RT_SYM("$HighPrecisionFloatString#value", (void*)bbHighPrecisionFloatString);
+	RT_SYM("%IsValidUTF8String$str", (void*)bbIsValidUTF8String);
+	RT_SYM("$CurrentDate", (void*)bbCurrentDate);
+	RT_SYM("$CurrentTime", (void*)bbCurrentTime);
 }

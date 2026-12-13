@@ -241,30 +241,30 @@ bool filesystem_destroy() {
 }
 
 void filesystem_link(void(*rtSym)(const char*, void*)) {
-	rtSym("%OpenFile$filename", (void*)bbOpenFile);
-	rtSym("%ReadFile$filename", (void*)bbReadFile);
-	rtSym("%WriteFile$filename", (void*)bbWriteFile);
-	rtSym("CloseFile%file_stream", (void*)bbCloseFile);
-	rtSym("%FilePos%file_stream", (void*)bbFilePos);
-	rtSym("%SeekFile%file_stream%pos", (void*)bbSeekFile);
+	RT_SYM("%OpenFile$filename", (void*)bbOpenFile);
+	RT_SYM("%ReadFile$filename", (void*)bbReadFile);
+	RT_SYM("%WriteFile$filename", (void*)bbWriteFile);
+	RT_SYM("CloseFile%file_stream", (void*)bbCloseFile);
+	RT_SYM("%FilePos%file_stream", (void*)bbFilePos);
+	RT_SYM("%SeekFile%file_stream%pos", (void*)bbSeekFile);
 
-	rtSym("%ReadDir$dirname", (void*)bbReadDir);
-	rtSym("CloseDir%dir", (void*)bbCloseDir);
-	rtSym("$NextFile%dir", (void*)bbNextFile);
-	rtSym("$CurrentDir", (void*)bbCurrentDir);
-	rtSym("ChangeDir$dir", (void*)bbChangeDir);
-	rtSym("CreateDir$dir", (void*)bbCreateDir);
-	rtSym("DeleteDir$dir", (void*)bbDeleteDir);
-	rtSym("DeleteFolder$dir", (void*)bbDeleteFolder);
+	RT_SYM("%ReadDir$dirname", (void*)bbReadDir);
+	RT_SYM("CloseDir%dir", (void*)bbCloseDir);
+	RT_SYM("$NextFile%dir", (void*)bbNextFile);
+	RT_SYM("$CurrentDir", (void*)bbCurrentDir);
+	RT_SYM("ChangeDir$dir", (void*)bbChangeDir);
+	RT_SYM("CreateDir$dir", (void*)bbCreateDir);
+	RT_SYM("DeleteDir$dir", (void*)bbDeleteDir);
+	RT_SYM("DeleteFolder$dir", (void*)bbDeleteFolder);
 
-	rtSym("%FileSize$file", (void*)bbFileSize);
-	rtSym("%FileType$file", (void*)bbFileType);
-	rtSym("$FileExtension$file", (void*)bbFileExtension);
-	rtSym("CopyFile$file$to", (void*)bbCopyFile);
-	rtSym("DeleteFile$file", (void*)bbDeleteFile);
-	rtSym("CreateFile$filename", (void*)bbCreateFile);
-	rtSym("$AbsolutePath$path", (void*)bbAbsolutePath);
+	RT_SYM("%FileSize$file", (void*)bbFileSize);
+	RT_SYM("%FileType$file", (void*)bbFileType);
+	RT_SYM("$FileExtension$file", (void*)bbFileExtension);
+	RT_SYM("CopyFile$file$to", (void*)bbCopyFile);
+	RT_SYM("DeleteFile$file", (void*)bbDeleteFile);
+	RT_SYM("CreateFile$filename", (void*)bbCreateFile);
+	RT_SYM("$AbsolutePath$path", (void*)bbAbsolutePath);
 
-	rtSym("Unzip$src$dst$password=\"\"", (void*)bbUnzip);
+	RT_SYM("Unzip$src$dst$password=\"\"", (void*)bbUnzip);
 }
 

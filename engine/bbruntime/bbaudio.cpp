@@ -120,22 +120,22 @@ bool audio_destroy() {
 }
 
 void audio_link(void(*rtSym)(const char*, void*)) {
-	rtSym("%VerifySound%sound", (void*)bbVerifySound);
-	rtSym("%LoadSound$filename", (void*)bbLoadSound);
-	rtSym("FreeSound%sound", (void*)bbFreeSound);
-	rtSym("LoopSound%sound", (void*)bbLoopSound);
-	rtSym("SoundPitch%sound%pitch", (void*)bbSoundPitch);
-	rtSym("SoundVolume%sound#volume", (void*)bbSoundVolume);
-	rtSym("SoundPan%sound#pan", (void*)bbSoundPan);
-	rtSym("%PlaySound%sound", (void*)bbPlaySound);
-	rtSym("%PlayMusic$midifile%mode=0", (void*)bbPlayMusic);
-	rtSym("%PlayCDTrack%track%mode=1", (void*)bbPlayCDTrack);
-	rtSym("StopChannel%channel", (void*)bbStopChannel);
-	rtSym("PauseChannel%channel", (void*)bbPauseChannel);
-	rtSym("ResumeChannel%channel", (void*)bbResumeChannel);
-	rtSym("ChannelPitch%channel%pitch", (void*)bbChannelPitch);
-	rtSym("ChannelVolume%channel#volume", (void*)bbChannelVolume);
-	rtSym("ChannelPan%channel#pan", (void*)bbChannelPan);
-	rtSym("%ChannelPlaying%channel", (void*)bbChannelPlaying);
-	rtSym("%Load3DSound$filename", (void*)bbLoad3DSound);
+	RT_SYM("%VerifySound%sound", (void*)bbVerifySound);
+	RT_SYM("%LoadSound$filename", (void*)bbLoadSound);
+	RT_SYM("FreeSound%sound", (void*)bbFreeSound);
+	RT_SYM("LoopSound%sound", (void*)bbLoopSound);
+	RT_SYM("SoundPitch%sound%pitch", (void*)bbSoundPitch);
+	RT_SYM("SoundVolume%sound#volume", (void*)bbSoundVolume);
+	RT_SYM("SoundPan%sound#pan", (void*)bbSoundPan);
+	RT_SYM("%PlaySound%sound", (void*)bbPlaySound);
+	RT_SYM("%PlayMusic$midifile%mode=0", (void*)bbPlayMusic);
+	RT_SYM("%PlayCDTrack%track%mode=1", (void*)bbPlayCDTrack);
+	RT_SYM("StopChannel%channel", (void*)bbStopChannel);
+	RT_SYM("PauseChannel%channel", (void*)bbPauseChannel);
+	RT_SYM("ResumeChannel%channel", (void*)bbResumeChannel);
+	RT_SYM("ChannelPitch%channel%pitch", (void*)bbChannelPitch);
+	RT_SYM("ChannelVolume%channel#volume", (void*)bbChannelVolume);
+	RT_SYM("ChannelPan%channel#pan", (void*)bbChannelPan);
+	RT_SYM("%ChannelPlaying%channel", (void*)bbChannelPlaying);
+	RT_SYM("%Load3DSound$filename", (void*)bbLoad3DSound);
 }
