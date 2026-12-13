@@ -15,6 +15,7 @@ public class GameActivity extends SDLActivity {
     @Override
     protected void onCreate(android.os.Bundle savedInstanceState) {
         extractAssets("scripts");
+        extractAssets("touch");
         extractAssets("GFX");
         extractAssets("SFX");
         super.onCreate(savedInstanceState);

@@ -76,6 +76,8 @@ jobs:
           # dex（GameActivity）
           mkdir -p $HOME/javasrc
           cp -r ${{ github.workspace }}/android/app/src/main/java/* $HOME/javasrc/
+          mkdir -p $APK/assets/touch
+          cp -r ${{ github.workspace }}/touch/* $APK/assets/touch/ 2>/dev/null || true
           cp -r ${{ github.workspace }}/game_scripts $APK/assets/scripts
           cp -r ${{ github.workspace }}/game_assets/GFX $APK/assets/GFX
           cp -r ${{ github.workspace }}/game_assets/SFX $APK/assets/SFX

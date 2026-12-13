@@ -145,6 +145,7 @@ extern "C" int bbWinMain(){
     if(!rt) return 1;
 
     chdir("/data/data/com.scpcb.engine/files");
+    { gxInput* gi = rt->openInput(0); if(gi){ gi->loadTouchConfig("touch/touch.ini"); extern gxInput* g_input; g_input=gi; } }
 
     // 2. 收集 bb 符号
     g_bbSyms.clear();

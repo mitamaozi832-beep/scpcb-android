@@ -10,6 +10,8 @@ static std::vector<unsigned char> g_mem;                 // 统一内存
 static std::vector<unsigned char> g_loc, g_arg;          // 当前帧/参数
 static std::map<std::string,int> g_global, g_func;
 static InterpCodegen* g_cg = nullptr;
+#include "../engine/gxruntime/gxinput.h"
+gxInput* g_input = nullptr;
 static CallBB g_callBB = nullptr;
 void interpSetCallBB(CallBB fn){ g_callBB = fn; }
 
@@ -129,6 +131,7 @@ static Val callFunc(int idx, std::vector<int>& args){
     int pc=0, guard=0;
     while(pc>=0 && pc<(int)fn->stmts.size() && guard++<5000000){
         int before=pc;
+        if(g_input) g_input->update();
         execStmt(fn->stmts[pc], fn, pc);
         if(pc==before) pc++;
     }
