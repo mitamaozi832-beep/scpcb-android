@@ -94,10 +94,18 @@ void gxInput::render(gxCanvas* dest){
         if(b.hidden) continue;
         int cx=(int)(b.x*W), cy=(int)(b.y*H), r=(int)(b.radius*((W>H)?H:W));
         // 圆（用矩形近似：画方框 + 文字）
-        dest->setColor(0x66FFFFFF);
-        dest->rect(cx-r, cy-r, r*2, r*2, false);
-        dest->setColor(0xFFFFFFFF);
-        dest->text(cx-r, cy-6, b.name);
+        // 画图标（有则用素材）
+        std::map<std::string,gxCanvas*>::iterator ic = icons.find(b.icon);
+        if(ic!=icons.end() && ic->second){
+            int iw=ic->second->getWidth(), ih=ic->second->getHeight();
+            if(iw>0 && ih>0) dest->blit(cx-iw/2, cy-ih/2, ic->second, 0,0, iw, ih, false);
+            else { dest->setColor(0x66FFFFFF); dest->rect(cx-r,cy-r,r*2,r*2,false); }
+        } else {
+            dest->setColor(0x66FFFFFF);
+            dest->rect(cx-r, cy-r, r*2, r*2, false);
+            dest->setColor(0xFFFFFFFF);
+            dest->text(cx-r, cy-6, b.name);
+        }
     }
     // 摇杆
     int jx=(int)(0.15*W), jy=(int)(0.72*H), jr=(int)(0.14*((W>H)?H:W));
@@ -107,4 +115,15 @@ void gxInput::render(gxCanvas* dest){
     dest->rect(ox-10,oy-10,20,20,true);
 }
 
-void gxInput::loadIcons(const std::string& dir){ (void)dir; }
+void gxInput::loadIcons(const std::string& dir){
+    for(size_t i=0;i<buttons.size();++i){
+        TouchButton& b=buttons[i];
+        if(b.icon.empty()) continue;
+        std::string f = dir + "/" + b.icon;
+        // icon 形如 "touchicons\blink.png"，去掉目录
+        size_t p = f.find_last_of("/\\");
+        if(p!=std::string::npos) f = dir + "/" + f.substr(p+1);
+        gxCanvas* c = runtime && runtime->graphics ? runtime->graphics->loadCanvas(f,0) : 0;
+        if(c) icons[b.icon] = c;
+    }
+}
