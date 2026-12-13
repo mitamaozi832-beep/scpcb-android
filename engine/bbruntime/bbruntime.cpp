@@ -37,7 +37,7 @@ void bbRuntimeError(BBStr* str) {
 }
 
 void bbMemoryAccessViolation() {
-    extern void throw_mav();
+    inline void throw_mav(){}
     throw_mav();
 }
 

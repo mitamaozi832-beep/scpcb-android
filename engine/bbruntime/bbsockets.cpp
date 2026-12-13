@@ -594,4 +594,6 @@ void sockets_link(void(*rtSym)(const char*,void*)){
 	RT_SYM("$ParseDomainTXT$txt$name",(void*)bbParseDomainTXT);
 	RT_SYM("%DownloadFile$url$file",(void*)bbDownloadFile);
 }
+bool sockets_create(){ return true; }
+bool sockets_destroy(){ return true; }
 #endif
