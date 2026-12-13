@@ -56,5 +56,3 @@ target_compile_definitions(game PRIVATE -D_cdecl= -D__cdecl=)
 target_compile_options(game PRIVATE -Wno-incompatible-function-pointer-types -Wno-int-conversion -Wno-error=incompatible-function-pointer-types -Wno-strict-prototypes -Wno-register -Wno-error=register -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast -Wno-error=pointer-to-int-cast)
 target_link_libraries(game PRIVATE ${SDL3_LIBRARIES} freetype GLESv3 ${CMAKE_DL_LIBS})
 
-add_executable(scpcb_sdl ${CMAKE_SOURCE_DIR}/sdlbackend/main.cpp)
-target_link_libraries(scpcb_sdl PRIVATE blitz3d_sdl ${SDL3_LIBRARIES} freetype GLESv3 ${CMAKE_DL_LIBS})
