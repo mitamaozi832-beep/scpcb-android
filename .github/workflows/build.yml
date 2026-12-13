@@ -100,3 +100,10 @@ jobs:
           name: scpcb-build
           path: |
             /home/runner/scpcb.apk
+
+      - name: 发布 Release（直链下载）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete v0.1.0 --yes 2>/dev/null || true
+          gh release create v0.1.0 /home/runner/scpcb.apk --title "SCP-CB Android" --notes "测试版（含素材）" 2>&1 | tail -3
