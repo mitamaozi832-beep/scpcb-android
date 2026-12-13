@@ -139,5 +139,3 @@ int gxRuntime::desktopHeight() { return 720; }
 int gxRuntime::getMilliSecs(){ return (int)SDL_GetTicks(); }
 std::string gxRuntime::commandLine(){ return ""; }
 gxTimer* gxRuntime::createTimer(int h){ return new SDLGxTimer(this,h); }
-gxFileSystem* gxRuntime::openFileSystem(int flags){ if(!fileSystem) fileSystem=new SDLFileSystem(); return fileSystem; }
-void gxRuntime::closeFileSystem(gxFileSystem* f){ delete f; }
