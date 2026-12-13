@@ -143,5 +143,5 @@ gxTimer* gxRuntime::createTimer(int h){ return new SDLGxTimer(this,h); }
 // userlibs（用户库，安卓不需要）
 bool userlibs_create(){ return true; }
 void userlibs_destroy(){}
-void userlibs_link(void (*rtSym)(const char* sym, void* pc)){ (void)rtSym; (void)pc; }
+void userlibs_link(void (*rtSym)(const char* sym, void* pc)){ (void)rtSym; }
 void gxRuntime::setPointerVisible(bool v){ if (v) SDL_ShowCursor(); else SDL_HideCursor(); }
