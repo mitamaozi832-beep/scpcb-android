@@ -101,12 +101,13 @@ gxRuntime* gxRuntime::openRuntime(void* hinst, const std::string& cmd_line, Debu
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
     SDLRuntime* rt = new SDLRuntime();
-    rt->hwnd = CreateWindowExW(0, "Blitz3D", "SCP-CB", WS_VISIBLE | WS_CAPTION, 0, 0, 1280, 720,
-                               nullptr, nullptr, hinst, nullptr);
-    ShowWindow(rt->hwnd, 1); UpdateWindow(rt->hwnd);
-    SDL_GLContext ctx = SDL_GL_CreateContext((SDL_Window*)rt->hwnd);
-    if (ctx) SDL_GL_MakeCurrent((SDL_Window*)rt->hwnd, ctx);
-    rt->sdlSetWindow(rt->hwnd, ctx);
+    // 使用 SDLActivity 提供的窗口/GL 上下文（不要自己再建窗口，否则黑屏）
+    SDL_Window* win = SDL_GetWindowFromID(1);
+    if (!win) win = SDL_CreateWindow("SCP-CB", 1280, 720, SDL_WINDOW_OPENGL);
+    SDL_GLContext ctx = SDL_GL_GetCurrentContext();
+    if (!ctx) ctx = SDL_GL_CreateContext(win);
+    if (ctx) SDL_GL_MakeCurrent(win, ctx);
+    rt->sdlSetWindow(win, ctx);
     FT_Library lib = nullptr;
     if (FT_Init_FreeType(&lib) == 0) rt->ftLib = lib;
     return rt;
