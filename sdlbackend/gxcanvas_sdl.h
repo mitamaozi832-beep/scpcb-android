@@ -13,6 +13,7 @@ class gxCanvas {
 public:
     gxRuntime* runtime;
     int width, height;
+    bool loadFromFile(const std::string& file);
     bool lost;
 
     GLuint texture = 0;     // GLES 纹理
