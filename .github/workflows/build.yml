@@ -78,7 +78,7 @@ jobs:
           echo "AJ=$AJ"
           if [ -n "$AJ" ]; then
             find $HOME/javasrc -name "*.java" > $HOME/srcs.txt
-          javac --release 11 -d $HOME/classes @$HOME/srcs.txt 2>&1 | head -5
+          javac -source 11 -target 11 -classpath $AJ -d $HOME/classes @$HOME/srcs.txt 2>&1 | head -5
             $BT/d8 --lib $AJ --output $APK $(find $HOME/classes -name '*.class') 2>&1 | head -5
           fi
           # 清单
