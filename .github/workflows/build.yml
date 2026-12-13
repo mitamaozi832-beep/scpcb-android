@@ -63,7 +63,7 @@ jobs:
             wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
             unzip -q commandlinetools-linux-11076708_latest.zip
             export ANDROID_HOME=$HOME/cmdline-tools
-            yes | $ANDROID_HOME/bin/sdkmanager --sdk_root=$HOME/android-sdk "build-tools;35.0.0" >/dev/null 2>&1
+            yes | $ANDROID_HOME/bin/sdkmanager --sdk_root=$HOME/android-sdk "build-tools;35.0.0" "platforms;android-35" >/dev/null 2>&1
             BT=$(ls -d $HOME/android-sdk/build-tools/* | tail -1)
           fi
           echo "BT=$BT"
