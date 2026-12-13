@@ -53,6 +53,43 @@ jobs:
             -DCMAKE_CXX_FLAGS="-I$SDL3_INC" \
             -G Ninja
           ninja -j4
+
+      - name: 打包 apk（最小）
+        run: |
+          sudo apt-get install -y -qq openjdk-17-jdk-headless >/dev/null 2>&1 || true
+          BT=$(ls -d /opt/android-sdk/build-tools/* 2>/dev/null | tail -1)
+          if [ -z "$BT" ]; then
+            cd $HOME
+            wget -q https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            unzip -q commandlinetools-linux-11076708_latest.zip
+            export ANDROID_HOME=$HOME/cmdline-tools
+            yes | $ANDROID_HOME/bin/sdkmanager --sdk_root=$HOME/android-sdk "build-tools;35.0.0" >/dev/null 2>&1
+            BT=$(ls -d $HOME/android-sdk/build-tools/* | tail -1)
+          fi
+          echo "BT=$BT"
+          APK=$HOME/apk; rm -rf $APK; mkdir -p $APK/lib/arm64-v8a $APK/assets
+          cp ${{ github.workspace }}/build/libgame.so $APK/lib/arm64-v8a/
+          cp $HOME/SDL3-3.2.18/build-aarch64/libSDL3.so $APK/lib/arm64-v8a/
+          # dex（GameActivity）
+          mkdir -p $HOME/javasrc/com/scpcb/engine
+          cp ${{ github.workspace }}/android/app/src/main/java/com/scpcb/engine/GameActivity.java $HOME/javasrc/com/scpcb/engine/
+          # 编译 Java（需要 android.jar）
+          AJ=$(ls $HOME/android-sdk/platforms/*/android.jar 2>/dev/null | tail -1)
+          echo "AJ=$AJ"
+          if [ -n "$AJ" ]; then
+            javac -source 11 -target 11 -bootclasspath $AJ -d $HOME/classes $HOME/javasrc/com/scpcb/engine/GameActivity.java 2>&1 | head -5
+            $BT/d8 --lib $AJ --output $APK $(find $HOME/classes -name '*.class') 2>&1 | head -5
+          fi
+          # 清单
+          cp ${{ github.workspace }}/android/app/src/main/AndroidManifest.xml $APK/
+          # aapt2 打包
+          $BT/aapt2 link -I $AJ --manifest $APK/AndroidManifest.xml -o $APK/app.apk 2>&1 | head -3
+          cd $APK && zip -q -r app.apk lib assets 2>/dev/null
+          # 签名
+          keytool -genkeypair -keystore $HOME/debug.keystore -alias androiddebugkey -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -validity 10000 2>/dev/null
+          $BT/apksigner sign --ks $HOME/debug.keystore --ks-pass pass:android --out $HOME/scpcb.apk $APK/app.apk 2>&1 | head -3
+          ls -la $HOME/scpcb.apk
+
       - name: 上传产物
         uses: actions/upload-artifact@v4
         with:
@@ -61,3 +98,4 @@ jobs:
             build/scpcb_sdl
             build/*.a
             build/**/*.so
+            /home/runner/scpcb.apk
