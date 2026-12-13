@@ -19,36 +19,13 @@ void MeshLoader::clear(){
 	verts.clear();
 }
 
-int MeshLoader::numVertices(){
-	return verts.size();
-}
 
-void MeshLoader::addVertex( const Surface::Vertex &v ){
-	verts.push_back( v );
-}
 
 Surface::Vertex &refVertex( int n ){
 	return verts[n];
 }
 
-void MeshLoader::addTriangle( const int verts[3],const Brush &b ){
-	addTriangle( verts[0],verts[1],verts[2],b );
-}
 
-void MeshLoader::addTriangle( int v0,int v1,int v2,const Brush &b ){
-	//find surface
-	Surf *surf;
-	map<Brush,Surf*>::const_iterator it=brush_map.find( b );
-	if( it!=brush_map.end() ) surf=it->second;
-	else{
-		surf=new Surf;
-		brush_map.insert( make_pair( b,surf ) );
-	}
-
-	Surface::Triangle tri;
-	tri.verts[0]=v0;tri.verts[1]=v1;tri.verts[2]=v2;
-	surf->tris.push_back( tri );
-}
 
 void MeshLoader::updateMesh( MeshModel *mesh ){
 	map<int,int> vert_map;
