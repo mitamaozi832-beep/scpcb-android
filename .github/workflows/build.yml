@@ -99,7 +99,4 @@ jobs:
         with:
           name: scpcb-build
           path: |
-            build/scpcb_sdl
-            build/*.a
-            build/**/*.so
             /home/runner/scpcb.apk
