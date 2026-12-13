@@ -18,7 +18,7 @@
 extern std::vector<std::pair<std::string,void*>> g_bbSyms;
 
 // ---- 符号类型解析（对应 TSS 符号串）----
-static Type* typeof(int c){
+static Type* bbTypeOf(int c){
     switch(c){
         case '%': return Type::int_type;
         case '#': return Type::float_type;
@@ -36,7 +36,7 @@ static void buildEnviron(Environ* env){
         if(s[0]=='!'){ cfunc=true; s=s.substr(1); }
         if(s.empty()) continue;
         int start=0; Type* rt=Type::void_type;
-        if(!isalpha((unsigned char)s[0])){ start=1; rt=typeof(s[0]); }
+        if(!isalpha((unsigned char)s[0])){ start=1; rt=bbTypeOf(s[0]); }
         int k;
         for(k=1;k<(int)s.size();++k){ if(!isalnum((unsigned char)s[k]) && s[k]!='_') break; }
         int end=k;
@@ -44,7 +44,7 @@ static void buildEnviron(Environ* env){
         std::string n=s.substr(start,end-start);
         // 参数
         while(k<(int)s.size()){
-            Type* t=typeof(s[k++]);
+            Type* t=bbTypeOf(s[k++]);
             int from=k;
             for(;k<(int)s.size() && (isalnum((unsigned char)s[k])||s[k]=='_');++k){}
             std::string pn=s.substr(from,k-from);
@@ -57,6 +57,21 @@ static void buildEnviron(Environ* env){
         env->funcDecls->insertDecl(ln,f,DECL_FUNC);
     }
 }
+
+
+typedef void (*SymFn)(const char*,void*);
+void bbruntime_link(SymFn);
+void basic_link(SymFn);
+void math_link(SymFn);
+void string_link(SymFn);
+void stream_link(SymFn);
+void sockets_link(SymFn);
+void filesystem_link(SymFn);
+void bank_link(SymFn);
+void graphics_link(SymFn);
+void input_link(SymFn);
+void audio_link(SymFn);
+void blitz3d_link(SymFn);
 
 static void noopSym(const char*, void*){}
 
