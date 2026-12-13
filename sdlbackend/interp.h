@@ -55,13 +55,16 @@ public:
     std::vector<std::pair<std::string, std::string>> data_p;
 };
 
+// bb 函数返回值
+struct BBVal { bool isf=false; int i=0; float f=0.0f; };
+
 // 解释执行器（在 interp.cpp 实现）
 class Interp {
 public:
     InterpCodegen* cg = nullptr;
+    // 运行时回调：调用 bb 函数（参数从 ARG 区读取），返回结果
+    virtual BBVal callBB(const std::string& name, std::vector<BBVal>& args) { (void)name; (void)arg; return BBVal(); }
     void run(InterpCodegen* c);
 };
-
-void interpSetRuntime(int (*fn)(const std::string&, std::vector<int>&));
 
 #endif

@@ -10,8 +10,6 @@ static std::vector<unsigned char> g_mem;                 // 统一内存
 static std::vector<unsigned char> g_loc, g_arg;          // 当前帧/参数
 static std::map<std::string,int> g_global, g_func;
 static InterpCodegen* g_cg = nullptr;
-static int (*g_rt)(const std::string&, std::vector<int>&) = nullptr;
-void interpSetRuntime(int (*fn)(const std::string&, std::vector<int>&)) { g_rt = fn; }
 
 static Val eval(TNode* t, bool wantF);
 static Val mkv(bool f, int i, float fv){ Val v; v.f=f; v.i=i; v.fv=fv; return v; }
@@ -79,6 +77,14 @@ static Val eval(TNode* t, bool wantF){
         case IR_FSETGT: return mkv(false, evalFloatImpl(t->l,true)> evalFloatImpl(t->r,true),0);
         case IR_FSETLE: return mkv(false, evalFloatImpl(t->l,true)<=evalFloatImpl(t->r,true),0);
         case IR_FSETGE: return mkv(false, evalFloatImpl(t->l,true)>=evalFloatImpl(t->r,true),0);
+        case IR_CALL: case IR_FCALL: {
+            std::vector<BBVal> args;
+            int n = t->iconst/4;
+            for(int k=0;k<n;k++){ BBVal b; b.i=ldInt(g_argBase+k*4); args.push_back(b); }
+            std::string nm = (t->l && t->l->op==IR_GLOBAL) ? t->l->sconst : std::string();
+            BBVal r = callBB(nm, args);
+            return r.isf ? mkv(true,0,r.f) : mkv(false,r.i,0);
+        }
         case IR_CAST:  return mkv(false,(int)evalFloatImpl(t->l,true),0);
         case IR_FCAST: return mkv(true,0,(float)evalIntImpl(t->l,false));
         default: return mkv(false,0,0);
@@ -104,12 +110,7 @@ static void execStmt(TNode* t, InterpCodegen::Func* fn, int& pc){
         case IR_JUMPF: if(!evalIntImpl(t->l,false)){ std::map<std::string,int>::iterator it=fn->labels.find(t->sconst); if(it!=fn->labels.end()) pc=it->second; } break;
         case IR_JUMPGE: if(evalIntImpl(t->l,false)>=evalIntImpl(t->r,false)){ std::map<std::string,int>::iterator it=fn->labels.find(t->sconst); if(it!=fn->labels.end()) pc=it->second; } break;
         case IR_JSR: { std::map<std::string,int>::iterator it=g_func.find(t->sconst); if(it!=g_func.end()){ std::vector<int> a; callFunc(it->second,a); } break; }
-        case IR_CALL: {
-            std::string name = (t->l && t->l->op==IR_GLOBAL) ? t->l->sconst : "";
-            std::vector<int> a;
-            if(g_rt) g_rt(name,a);
-            break;
-        }
+        case IR_CALL: case IR_FCALL: (void)eval(t,false); break;
         default: (void)eval(t,false); break;
     }
 }
