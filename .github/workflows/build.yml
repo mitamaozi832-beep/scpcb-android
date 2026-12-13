@@ -85,7 +85,7 @@ jobs:
           cp ${{ github.workspace }}/android/app/src/main/AndroidManifest.xml $APK/
           # aapt2 打包
           $BT/aapt2 link -I $AJ --manifest $APK/AndroidManifest.xml -o $APK/app.apk 2>&1 | head -3
-          cd $APK && zip -q -r app.apk lib assets 2>/dev/null
+          cd $APK && zip -q -r app.apk lib assets classes.dex 2>/dev/null
           # 签名
           keytool -genkeypair -keystore $HOME/debug.keystore -alias androiddebugkey -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -validity 10000 2>/dev/null
           $BT/apksigner sign --ks $HOME/debug.keystore --ks-pass pass:android --out $HOME/scpcb.apk $APK/app.apk 2>&1 | head -3
