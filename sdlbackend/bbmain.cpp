@@ -130,16 +130,16 @@ BBVal GameInterp::callBB(const std::string& name, std::vector<BBVal>& args){
     char ret=' ';
     if(it!=g_bbFuncs.end()) ret=it->second.ret;
     // 找 wrapper
-    typedef long (*BBWrap)(long,long,long,long,long,long,long,long);
+    typedef long (*BBWrap)(long,long,long,long,long,long,long,long,long,long,long,long);
     const BBRegEntry* list=bbRegList(); int cnt=bbRegCount();
     BBWrap w=0;
     for(int i=0;i<cnt;i++){
         if(ln==list[i].name || ("_f"+ln)==list[i].name){ w=(BBWrap)list[i].fn; break; }
     }
     if(!w) return BBVal();
-    long a[8]={0,0,0,0,0,0,0,0};
-    for(size_t i=0;i<args.size() && i<8;i++) a[i]=args[i].i;
-    long r=w(a[0],a[1],a[2],a[3],a[4],a[5],a[6],a[7]);
+    long a[12]={0};
+    for(size_t i=0;i<args.size() && i<12;i++) a[i]=args[i].i;
+    long r=w(a[0],a[1],a[2],a[3],a[4],a[5],a[6],a[7],a[8],a[9],a[10],a[11]);
     BBVal v;
     if(ret=='#'){ float f; memcpy(&f,&r,4); v.isf=true; v.f=f; }
     else v.i=r;
