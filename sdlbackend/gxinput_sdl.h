@@ -35,7 +35,9 @@ public:
     ~gxInput();
 
     void loadTouchConfig(const std::string& ini);   // 解析 touch.ini
-    void update();                                  // 每帧处理 SDL 事件
+    void update();
+    void render(class gxCanvas* dest);
+    void loadIcons(const std::string& dir);                                  // 每帧处理 SDL 事件
     bool key(int dik) const { return dik >= 0 && dik < 256 && keyDown[dik]; }
     void setKey(int dik, bool down);
 };

@@ -37,6 +37,8 @@ public:
 
     void loadTouchConfig(const std::string& ini);   // 解析 touch.ini
     void update();                                  // 每帧处理 SDL 事件
+    void render(class gxCanvas* dest);              // 画触屏按钮/摇杆
+    void loadIcons(const std::string& dir);
     bool key(int dik) const { return dik >= 0 && dik < 256 && keyDown[dik]; }
 
     enum { ASC_HOME=1, ASC_END=2, ASC_INSERT=3, ASC_DELETE=4, ASC_PAGEUP=5, ASC_PAGEDOWN=6,

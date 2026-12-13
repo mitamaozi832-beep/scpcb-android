@@ -83,3 +83,28 @@ void gxInput::update() {
         }
     }
 }
+
+// 画触屏按钮（圆）+ 摇杆
+void gxInput::render(gxCanvas* dest){
+    if(!dest) return;
+    int W=dest->getWidth(), H=dest->getHeight();
+    // 按钮
+    for(size_t i=0;i<buttons.size();++i){
+        TouchButton& b=buttons[i];
+        if(b.hidden) continue;
+        int cx=(int)(b.x*W), cy=(int)(b.y*H), r=(int)(b.radius*((W>H)?H:W));
+        // 圆（用矩形近似：画方框 + 文字）
+        dest->setColor(0x66FFFFFF);
+        dest->rect(cx-r, cy-r, r*2, r*2, false);
+        dest->setColor(0xFFFFFFFF);
+        dest->text(cx-r, cy-6, b.name);
+    }
+    // 摇杆
+    int jx=(int)(0.15*W), jy=(int)(0.72*H), jr=(int)(0.14*((W>H)?H:W));
+    dest->setColor(0x55FFFFFF); dest->rect(jx-jr,jy-jr,jr*2,jr*2,false);
+    dest->setColor(0xFFFFFFFF);
+    int ox=jx+(int)(joyX*jr), oy=jy+(int)(joyY*jr);
+    dest->rect(ox-10,oy-10,20,20,true);
+}
+
+void gxInput::loadIcons(const std::string& dir){ (void)dir; }
