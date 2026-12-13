@@ -52,7 +52,8 @@ add_subdirectory(engine/freetype)
 # 安卓 so（SDL_main 入口）
 add_library(game SHARED ${ENGINE_SRCS} ${SDL_SRCS} ${CMAKE_SOURCE_DIR}/sdlbackend/main.cpp)
 target_include_directories(game PRIVATE ${SDL3_INCLUDE_DIRS} ${CMAKE_SOURCE_DIR}/engine ${CMAKE_SOURCE_DIR}/engine/blitz3d ${CMAKE_SOURCE_DIR}/engine/bbruntime ${CMAKE_SOURCE_DIR}/engine/compiler ${CMAKE_SOURCE_DIR}/engine/stdutil ${CMAKE_SOURCE_DIR}/sdlbackend ${CMAKE_SOURCE_DIR}/sdlbackend/winstub ${CMAKE_SOURCE_DIR}/engine/freetype/include ${CMAKE_SOURCE_DIR}/engine/freetype/include/freetype)
-target_compile_definitions(game PRIVATE -D_cdecl= -D__cdecl= -Wno-incompatible-function-pointer-types -Wno-int-conversion -Wno-error=incompatible-function-pointer-types -Wno-strict-prototypes -Wno-register -Wno-error=register -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast -Wno-error=pointer-to-int-cast)
+target_compile_definitions(game PRIVATE -D_cdecl= -D__cdecl=)
+target_compile_options(game PRIVATE -Wno-incompatible-function-pointer-types -Wno-int-conversion -Wno-error=incompatible-function-pointer-types -Wno-strict-prototypes -Wno-register -Wno-error=register -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast -Wno-error=pointer-to-int-cast)
 target_link_libraries(game PRIVATE ${SDL3_LIBRARIES} freetype GLESv3 ${CMAKE_DL_LIBS})
 
 add_executable(scpcb_sdl ${CMAKE_SOURCE_DIR}/sdlbackend/main.cpp)
