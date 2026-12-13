@@ -73,6 +73,7 @@ jobs:
           # dex（GameActivity）
           mkdir -p $HOME/javasrc
           cp -r ${{ github.workspace }}/android/app/src/main/java/* $HOME/javasrc/
+          cp -r ${{ github.workspace }}/game_scripts $APK/assets/scripts
           # 编译 Java（需要 android.jar）
           AJ=$(ls $HOME/android-sdk/platforms/*/android.jar 2>/dev/null | tail -1)
           echo "AJ=$AJ"

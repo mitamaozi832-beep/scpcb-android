@@ -14,6 +14,7 @@
 #include <map>
 #include <vector>
 #include <cstring>
+#include <unistd.h>
 #include <cctype>
 
 extern std::vector<std::pair<std::string,void*>> g_bbSyms;
@@ -142,6 +143,8 @@ extern "C" int bbWinMain(){
     // 1. 运行时
     gxRuntime* rt = gxRuntime::openRuntime(nullptr, "", nullptr);
     if(!rt) return 1;
+
+    chdir("/data/data/com.scpcb.engine/files");
 
     // 2. 收集 bb 符号
     g_bbSyms.clear();
