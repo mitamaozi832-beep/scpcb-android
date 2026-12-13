@@ -182,7 +182,8 @@ extern "C" int bbWinMain(){
     prog->translate(&cg, userFuncs);
 
     // 7. 解释执行
-    GameInterp interp;
+    static GameInterp interp;
+    interpSetCallBB([](const std::string& n, std::vector<BBVal>& a)->BBVal{ return interp.callBB(n,a); });
     interp.run(&cg);
     return 0;
 }

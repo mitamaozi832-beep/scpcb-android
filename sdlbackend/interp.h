@@ -58,6 +58,9 @@ public:
 // bb 函数返回值
 struct BBVal { bool isf=false; int i=0; float f=0.0f; };
 
+typedef BBVal (*CallBB)(const std::string&, std::vector<BBVal>&);
+void interpSetCallBB(CallBB fn);
+
 // 解释执行器（在 interp.cpp 实现）
 class Interp {
 public:

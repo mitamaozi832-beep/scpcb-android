@@ -10,6 +10,8 @@ static std::vector<unsigned char> g_mem;                 // 统一内存
 static std::vector<unsigned char> g_loc, g_arg;          // 当前帧/参数
 static std::map<std::string,int> g_global, g_func;
 static InterpCodegen* g_cg = nullptr;
+static CallBB g_callBB = nullptr;
+void interpSetCallBB(CallBB fn){ g_callBB = fn; }
 
 static Val eval(TNode* t, bool wantF);
 static Val mkv(bool f, int i, float fv){ Val v; v.f=f; v.i=i; v.fv=fv; return v; }
@@ -82,7 +84,7 @@ static Val eval(TNode* t, bool wantF){
             int n = t->iconst/4;
             for(int k=0;k<n;k++){ BBVal b; b.i=ldInt(g_argBase+k*4); args.push_back(b); }
             std::string nm = (t->l && t->l->op==IR_GLOBAL) ? t->l->sconst : std::string();
-            BBVal r = callBB(nm, args);
+            BBVal r; if(g_callBB) r = g_callBB(nm, args);
             return r.isf ? mkv(true,0,r.f) : mkv(false,r.i,0);
         }
         case IR_CAST:  return mkv(false,(int)evalFloatImpl(t->l,true),0);
