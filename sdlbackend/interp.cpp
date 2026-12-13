@@ -44,7 +44,6 @@ static Val eval(TNode* t, bool wantF){
         case IR_LOCAL: case IR_ARG: case IR_GLOBAL: return mkv(false, addrOf(t), 0);
         case IR_MEM: { int a=evalIntImpl(t->l,false); return wantF ? mkv(true,0,ldFloat(a)) : mkv(false,ldInt(a),0); }
         case IR_NEG: return mkv(false,-evalIntImpl(t->l,false),0);
-        case IR_NOT: return mkv(false,~evalIntImpl(t->l,false),0);
         case IR_ABS: return mkv(false,abs(evalIntImpl(t->l,false)),0);
         case IR_SGN: { int v=evalIntImpl(t->l,false); return mkv(false, v>0?1:(v<0?-1:0),0); }
         case IR_POWTWO: { int v=evalIntImpl(t->l,false); return mkv(false, v*v,0); }
