@@ -14,6 +14,8 @@ public:
     gxRuntime* runtime;
     int width, height;
     bool loadFromFile(const std::string& file);
+    void cls();
+    void blit(int dx,int dy,gxCanvas* src,int sx,int sy,int sw,int sh,bool mask=false);
     bool lost;
 
     GLuint texture = 0;     // GLES 纹理
