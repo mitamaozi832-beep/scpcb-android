@@ -139,3 +139,9 @@ int gxRuntime::desktopHeight() { return 720; }
 int gxRuntime::getMilliSecs(){ return (int)SDL_GetTicks(); }
 std::string gxRuntime::commandLine(){ return ""; }
 gxTimer* gxRuntime::createTimer(int h){ return new SDLGxTimer(this,h); }
+
+// userlibs（用户库，安卓不需要）
+bool userlibs_create(){ return true; }
+void userlibs_destroy(){}
+void userlibs_link(void (*rtSym)(const char* sym, void* pc)){ (void)rtSym; (void)pc; }
+void gxRuntime::setPointerVisible(bool v){ if (v) SDL_ShowCursor(); else SDL_HideCursor(); }
