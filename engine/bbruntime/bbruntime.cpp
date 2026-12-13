@@ -5,6 +5,8 @@
 #include "../MultiLang/MultiLang.h"
 #include <codecvt>
 
+inline void throw_mav(){}
+
 std::string* ErrorMessagePool::memoryAccessViolation = 0;
 int ErrorMessagePool::size = 0;
 bool ErrorMessagePool::hasMacro = false;
@@ -236,7 +238,6 @@ void blitz3d_link(void (*rtSym)(const char* sym, void* pc));
 #include <vector>
 #include <utility>
 
-inline void throw_mav(){}
 
 std::vector<std::pair<std::string,void*>> g_bbSyms;
 void bbruntime_link(void (*rtSym)(const char* sym, void* pc)) {
