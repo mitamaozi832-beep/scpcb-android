@@ -111,6 +111,7 @@ static void collectSymbols(void (*rtSym)(const char*,void*)){
     blitz3d_link([](const char* s,void* p){ regSymbol(s,p); });
 }
 
+extern "C" long bb_call_arm64(void*, const long*, const char*, int, int);
 struct BBRegEntry { const char* name; void* fn; };
 extern "C" const BBRegEntry* bbRegList();
 extern "C" int bbRegCount();
@@ -124,25 +125,15 @@ public:
 BBVal GameInterp::callBB(const std::string& name, std::vector<BBVal>& args){
     std::string ln=lowerStr(name);
     std::map<std::string,BBFunc>::iterator it=g_bbFuncs.find(ln);
-    if(it==g_bbFuncs.end()){
-        if(ln.size()>2 && ln[0]=='_' && ln[1]=='f') it=g_bbFuncs.find(ln.substr(2));
-    }
-    char ret=' ';
-    if(it!=g_bbFuncs.end()) ret=it->second.ret;
-    // 找 wrapper
-    typedef long (*BBWrap)(long,long,long,long,long,long,long,long,long,long,long,long);
-    const BBRegEntry* list=bbRegList(); int cnt=bbRegCount();
-    BBWrap w=0;
-    for(int i=0;i<cnt;i++){
-        if(ln==list[i].name || ("_f"+ln)==list[i].name){ w=(BBWrap)list[i].fn; break; }
-    }
-    if(!w) return BBVal();
-    long a[12]={0};
-    for(size_t i=0;i<args.size() && i<12;i++) a[i]=args[i].i;
-    long r=w(a[0],a[1],a[2],a[3],a[4],a[5],a[6],a[7],a[8],a[9],a[10],a[11]);
+    if(it==g_bbFuncs.end() && ln.size()>2 && ln[0]=='_' && ln[1]=='f') it=g_bbFuncs.find(ln.substr(2));
+    if(it==g_bbFuncs.end()) return BBVal();
+    BBFunc& f=it->second;
+    long vals[8]={0,0,0,0,0,0,0,0}; char types[8]={0};
+    int n=(int)f.args.size(); if(n>8) n=8;
+    for(int i=0;i<n;i++){ types[i]=f.args[i]; vals[i]=args[i].i; }
+    long r=bb_call_arm64(f.fn, vals, types, n, f.ret=='#');
     BBVal v;
-    if(ret=='#'){ float f; memcpy(&f,&r,4); v.isf=true; v.f=f; }
-    else v.i=r;
+    if(f.ret=='#'){ float ff; memcpy(&ff,&r,4); v.isf=true; v.f=ff; } else v.i=r;
     return v;
 }
 
