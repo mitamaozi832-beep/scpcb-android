@@ -34,9 +34,10 @@ jobs:
           cmake .. -G Ninja \
             -DCMAKE_TOOLCHAIN_FILE=$HOME/android-ndk-r27c/build/cmake/android.toolchain.cmake \
             -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=24 \
-            -DSDL_SHARED=ON -DSDL_STATIC=OFF \
+            -DSDL_SHARED=ON -DSDL_STATIC=OFF -DSDL_ANDROID=ON \
             -DCMAKE_BUILD_TYPE=Release
           ninja -j4
+          echo "=== 检查 JNI 符号 ==="; nm -D $HOME/SDL3-3.2.18/build-aarch64/libSDL3.so | grep -iE "nativeSetupJNI|JNI_OnLoad" | head
           echo "SDL3_AARCH64=$HOME/SDL3-3.2.18/build-aarch64" >> $GITHUB_ENV
           echo "SDL3_INC=$HOME/SDL3-3.2.18/include" >> $GITHUB_ENV
           echo "SDL3_LIB=$HOME/SDL3-3.2.18/build-aarch64/libSDL3.so" >> $GITHUB_ENV
@@ -56,6 +57,7 @@ jobs:
             -DCMAKE_CXX_FLAGS="-I$SDL3_INC" \
             -G Ninja
           ninja -j4
+          echo "=== 检查 JNI 符号 ==="; nm -D $HOME/SDL3-3.2.18/build-aarch64/libSDL3.so | grep -iE "nativeSetupJNI|JNI_OnLoad" | head
 
       - name: 打包 apk（最小）
         run: |
