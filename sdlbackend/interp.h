@@ -59,9 +59,9 @@ public:
 class Interp {
 public:
     InterpCodegen* cg = nullptr;
-    // 运行时回调：调用 bb 函数（__bbXxx）
-    virtual int callRuntime(const std::string& name, std::vector<int>& args) { return 0; }
     void run(InterpCodegen* c);
 };
+
+void interpSetRuntime(int (*fn)(const std::string&, std::vector<int>&));
 
 #endif
