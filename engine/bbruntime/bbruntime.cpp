@@ -237,6 +237,7 @@ void blitz3d_link(void (*rtSym)(const char* sym, void* pc));
 #include <utility>
 
 inline void throw_mav(){}
+
 std::vector<std::pair<std::string,void*>> g_bbSyms;
 void bbruntime_link(void (*rtSym)(const char* sym, void* pc)) {
 
