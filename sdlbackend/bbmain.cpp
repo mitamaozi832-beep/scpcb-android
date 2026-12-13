@@ -11,7 +11,6 @@
 #include <fstream>
 #include <sstream>
 #include <ostream>
-#include <ffi.h>
 #include <map>
 #include <vector>
 #include <cstring>
@@ -112,6 +111,10 @@ static void collectSymbols(void (*rtSym)(const char*,void*)){
     blitz3d_link([](const char* s,void* p){ regSymbol(s,p); });
 }
 
+struct BBRegEntry { const char* name; void* fn; };
+extern "C" const BBRegEntry* bbRegList();
+extern "C" int bbRegCount();
+
 // 解释器（带 bb 调用）
 class GameInterp : public Interp {
 public:
@@ -123,24 +126,23 @@ BBVal GameInterp::callBB(const std::string& name, std::vector<BBVal>& args){
     std::map<std::string,BBFunc>::iterator it=g_bbFuncs.find(ln);
     if(it==g_bbFuncs.end()){
         if(ln.size()>2 && ln[0]=='_' && ln[1]=='f') it=g_bbFuncs.find(ln.substr(2));
-        if(it==g_bbFuncs.end()) return BBVal();
     }
-    BBFunc& f=it->second;
-    int n=(int)f.args.size(); if(n>20) n=20;
-    ffi_cif cif;
-    ffi_type* aty[20]; void* aval[20];
-    static float fbuf[20];
-    for(int i=0;i<n;i++){
-        char t=f.args[i];
-        if(t=='#'){ memcpy(&fbuf[i],&args[i].i,4); aty[i]=&ffi_type_float; aval[i]=&fbuf[i]; }
-        else if(t=='$'){ aty[i]=&ffi_type_pointer; aval[i]=&args[i].i; }
-        else { aty[i]=&ffi_type_sint32; aval[i]=&args[i].i; }
+    char ret=' ';
+    if(it!=g_bbFuncs.end()) ret=it->second.ret;
+    // 找 wrapper
+    typedef long (*BBWrap)(long,long,long,long,long,long,long,long);
+    const BBRegEntry* list=bbRegList(); int cnt=bbRegCount();
+    BBWrap w=0;
+    for(int i=0;i<cnt;i++){
+        if(ln==list[i].name || ("_f"+ln)==list[i].name){ w=(BBWrap)list[i].fn; break; }
     }
-    ffi_type* rt = (f.ret=='#') ? &ffi_type_float : &ffi_type_sint32;
-    if(ffi_prep_cif(&cif, FFI_DEFAULT_ABI, n, rt, aty)!=FFI_OK) return BBVal();
+    if(!w) return BBVal();
+    long a[8]={0,0,0,0,0,0,0,0};
+    for(size_t i=0;i<args.size() && i<8;i++) a[i]=args[i].i;
+    long r=w(a[0],a[1],a[2],a[3],a[4],a[5],a[6],a[7]);
     BBVal v;
-    if(f.ret=='#'){ float r=0; ffi_call(&cif, FFI_FN(f.fn), &r, aval); v.isf=true; v.f=r; }
-    else { int r=0; ffi_call(&cif, FFI_FN(f.fn), &r, aval); v.i=r; }
+    if(ret=='#'){ float f; memcpy(&f,&r,4); v.isf=true; v.f=f; }
+    else v.i=r;
     return v;
 }
 

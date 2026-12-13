@@ -63,7 +63,7 @@ class Interp {
 public:
     InterpCodegen* cg = nullptr;
     // 运行时回调：调用 bb 函数（参数从 ARG 区读取），返回结果
-    virtual BBVal callBB(const std::string& name, std::vector<BBVal>& args) { (void)name; (void)arg; return BBVal(); }
+    virtual BBVal callBB(const std::string& name, std::vector<BBVal>& args) { (void)name; (void)args; return BBVal(); }
     void run(InterpCodegen* c);
 };
 
