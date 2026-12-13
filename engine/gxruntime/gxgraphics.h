@@ -77,7 +77,12 @@ public:
     gxMesh* createMesh(int max_verts,int max_tris,int flags=0){ gxMesh* m=new gxMesh(runtime); mesh_set.insert(m); return m; }
     gxMesh* verifyMesh(gxMesh* m){ return m; }
     gxCanvas* createCanvas(int w,int h,int flags=0){ gxCanvas* c=new gxCanvas(runtime,w,h); canvas_set.insert(c); return c; }
-    gxCanvas* loadCanvas(const std::string& f,int flags=0){ return createCanvas(1,1,flags); }
+    gxCanvas* loadCanvas(const std::string& f,int flags=0){
+        gxCanvas* c=new gxCanvas(runtime,1,1);
+        if(!c->loadFromFile(f)){ /* 失败也返回（空白） */ }
+        canvas_set.insert(c);
+        return c;
+    }
     gxCanvas* verifyCanvas(gxCanvas* c){ return c; }
     gxScene* createScene(int flags=0){ gxScene* s=new gxScene(runtime); scene_set.insert(s); return s; }
     gxFont* loadFont(const std::string& n,int size,bool b,bool i,bool u=false){ gxFont* f=new gxFont(runtime); f->load(n,size,b,i); font_set.insert(f); return f; }

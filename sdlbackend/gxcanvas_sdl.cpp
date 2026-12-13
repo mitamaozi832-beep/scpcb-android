@@ -1,6 +1,8 @@
 // gxcanvas_sdl.cpp —— gxCanvas 的 SDL/OpenGL ES 实现
 #include "gxcanvas_sdl.h"
 #include "../engine/gxruntime/gxruntime.h"
+#define STB_IMAGE_IMPLEMENTATION
+#include "stb_image.h"
 
 gxCanvas::gxCanvas(gxRuntime* rt, int w, int h) : runtime(rt), width(w), height(h), lost(false) {
     create();
@@ -51,4 +53,19 @@ gxCanvas* gxCanvas::copy() {
     gxCanvas* c = new gxCanvas(runtime, width, height);
     // TODO: 用 glCopyTexSubImage2D 复制像素
     return c;
+}
+
+bool gxCanvas::loadFromFile(const std::string& file){
+    int w=0,h=0,comp=0;
+    unsigned char* data = stbi_load(file.c_str(), &w, &h, &comp, 4);
+    if(!data) return false;
+    width=w; height=h;
+    if(texture) glDeleteTextures(1,&texture);
+    glGenTextures(1,&texture);
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexImage2D(GL_TEXTURE_2D,0,GL_RGBA,w,h,0,GL_RGBA,GL_UNSIGNED_BYTE,data);
+    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);
+    stbi_image_free(data);
+    return true;
 }
